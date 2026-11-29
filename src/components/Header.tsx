@@ -6,6 +6,7 @@ import type { PageId } from "../types";
 interface HeaderProps {
   activePage: PageId;
   onNavigate: (page: PageId) => void;
+  onOpenGeneralInfo: () => void;
 }
 
 const navigationItems: { page: PageId; icon: string }[] = [
@@ -41,7 +42,7 @@ function PreferenceToggles({ locale, setLocale }: PreferenceTogglesProps) {
   );
 }
 
-export function Header({ activePage, onNavigate }: HeaderProps) {
+export function Header({ activePage, onNavigate, onOpenGeneralInfo }: HeaderProps) {
   const { locale, setLocale } = useSitePreferences();
   const isFinnish = locale === "fi";
   const headerRef = useRef<HTMLElement | null>(null);
@@ -82,6 +83,7 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
 
       header.style.width = `${width}px`;
       header.style.setProperty("--mainHeaderHeight", `${height}px`);
+      header.parentElement?.style.setProperty("--currentHeaderHeight", `${height}px`);
       header.style.setProperty("--tabIconSize", `${iconSize}px`);
       header.style.setProperty("--headerActiveIconScale", `${activeIconScale}`);
       header.style.setProperty("--headerFillOpacity", `${1 - progress}`);
@@ -100,6 +102,7 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
       window.removeEventListener("scroll", updateHeader);
       window.removeEventListener("resize", updateHeader);
       document.removeEventListener("visibilitychange", updateHeader);
+      headerRef.current?.parentElement?.style.removeProperty("--currentHeaderHeight");
     };
   }, []);
 
@@ -248,6 +251,19 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
           />
         </div>
       </header>
+      {activePage === "home" && !appMenuOpen && (
+        <button
+          className="homeInfoButton"
+          type="button"
+          aria-label={isFinnish ? "Tietoa sivustosta" : "About this website"}
+          aria-haspopup="dialog"
+          onClick={onOpenGeneralInfo}
+        >
+          <span className="material-symbols-outlined" aria-hidden="true">
+            info
+          </span>
+        </button>
+      )}
       </div>
     </>
   );

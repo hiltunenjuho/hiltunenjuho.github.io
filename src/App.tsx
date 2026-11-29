@@ -7,10 +7,13 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { HomeHighlights } from "./components/HomeHighlights";
+import { SiteDialogs } from "./components/SiteDialogs";
 import { SitePreferencesContext } from "./sitePreferences";
 import type { Locale } from "./sitePreferences";
 import { pageIds } from "./types";
 import type { PageId } from "./types";
+
+type SiteDialog = "general" | "analytics";
 
 const pageHashes: Record<PageId, string> = {
   home: "",
@@ -42,6 +45,7 @@ function getInitialLocale(): Locale {
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(getInitialPage);
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
+  const [dialogStack, setDialogStack] = useState<SiteDialog[]>([]);
   const [keepHomeLayout, setKeepHomeLayout] = useState(activePage === "home");
   const [homeLayoutExiting, setHomeLayoutExiting] = useState(false);
   const [heroExitMinHeight, setHeroExitMinHeight] = useState<number | null>(null);
@@ -242,6 +246,10 @@ export default function App() {
     });
   }
 
+  function closeTopDialog() {
+    setDialogStack((stack) => stack.slice(0, -1));
+  }
+
   return (
     <SitePreferencesContext.Provider
       value={{
@@ -250,7 +258,11 @@ export default function App() {
       }}
     >
       <>
-        <Header activePage={activePage} onNavigate={navigateToPage} />
+        <Header
+          activePage={activePage}
+          onNavigate={navigateToPage}
+          onOpenGeneralInfo={() => setDialogStack(["general"])}
+        />
         <main
           className={`production${keepHomeLayout ? " home-layout" : ""}${
             activePage === "home" ? " home-view" : ""
@@ -314,7 +326,12 @@ export default function App() {
           </a>
           <HomeHighlights onNavigate={navigateToPage} />
         </main>
-        <Footer />
+        <Footer onOpenAnalyticsInfo={() => setDialogStack(["analytics"])} />
+        <SiteDialogs
+          dialogStack={dialogStack}
+          onCloseTop={closeTopDialog}
+          onOpenAnalytics={() => setDialogStack((stack) => [...stack, "analytics"])}
+        />
       </>
     </SitePreferencesContext.Provider>
   );

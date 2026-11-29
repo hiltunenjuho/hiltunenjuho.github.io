@@ -1,6 +1,10 @@
 import { useSitePreferences } from "../sitePreferences";
 
-export function Footer() {
+interface FooterProps {
+  onOpenAnalyticsInfo: () => void;
+}
+
+export function Footer({ onOpenAnalyticsInfo }: FooterProps) {
   const { locale } = useSitePreferences();
   const isFinnish = locale === "fi";
   return (
@@ -43,6 +47,14 @@ export function Footer() {
           >
             {isFinnish ? "Sivuston koodi on MIT-lisensoitu" : "Site code is MIT-licensed"}
           </a>
+          <button
+            className="footerPrivacy"
+            type="button"
+            aria-haspopup="dialog"
+            onClick={onOpenAnalyticsInfo}
+          >
+            {isFinnish ? "Analytiikka ja tietosuoja" : "Analytics & privacy"}
+          </button>
         </div>
         <a
           className="footerBackToTop"
