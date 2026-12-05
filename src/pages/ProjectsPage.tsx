@@ -108,7 +108,7 @@ export function ProjectsPage() {
             Täältä löydät <span className="yellowText pulsingText">live demot</span>
           </h2>
           <p>
-            Paras ja odotetuin osa porftoliota! Joten, turhat höpinät sikseen.
+            Portfolion paras ja odotetuin osa! Turhat puheet sikseen.
           </p>
           <p>
             Kokeile demoja, kurkista koodiin ja näe, mitä olen rakentanut. Mukana on valmiita
@@ -125,7 +125,8 @@ export function ProjectsPage() {
             pian, joten pysythän kuulolla!
           </p>
           <p>
-            Sitä odotellessa - kokeilitko jo Knowdiumin Blitz-modea?
+            Uusin julkaistu projekti on Shifty. Kokeile AI-avusteista vuorosuunnittelua myös
+            työntekijäroolissa.
           </p>
         </>,
       ]
@@ -136,10 +137,10 @@ export function ProjectsPage() {
             The corner of <span className="yellowText pulsingText">live demos</span>
           </h2>
           <p>
-            The best and sweetest part of a portfolio! So, less talk, more action.
+            The best part of a portfolio: less talk, more action.
           </p>
           <p>
-            Try out the demos, take a look at the code and see, what I've built. Both ready apps and
+            Try the demos, take a look at the code, and see what I've built. Both ready apps and
             new experiments are included.
           </p>
         </>,
@@ -153,7 +154,7 @@ export function ProjectsPage() {
             projects soon, so stay tuned!
           </p>
           <p>
-            In the meantime - did you try the Blitz mode on Knowdium already?
+            My latest release is Shifty — try the AI-assisted planning flow from both demo roles.
           </p>
         </>,
       ];
@@ -169,6 +170,38 @@ export function ProjectsPage() {
         cards={projectSlides}
       />
       <section className="projectShowcase" aria-label={isFinnish ? "Projektit ja demot" : "Projects and demos"}>
+        <ProjectCard
+          title="Shifty"
+          eyebrow="FULL-STACK SHIFT PLANNING DEMO"
+          description={
+            isFinnish
+              ? "Suunnittele vuoroja, käsittele työntekijöiden pyyntöjä ja työaikaa sekä tarkastele AI-ehdotuksia selkeällä hyväksyntätyönkululla. Tilannekuva kokoaa kuormituksen ja oivallukset yhteen."
+              : "Plan shifts, manage employee requests and time, and review AI suggestions through a clear validation and approval workflow. Insights bring workload and planning signals together."
+          }
+          technologies={{
+            frontend: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA"],
+            backend: [".NET", "ASP.NET Core", "C#", "JWT", "Groq", "REST APIs"],
+            other: ["Entity Framework Core", "PostgreSQL", "Neon", "Playwright", "Docker", "Render"],
+          }}
+          href="https://shifty-demo.onrender.com/"
+          preview={
+            <div className="projectPreview" aria-hidden="true">
+              <img src="/assets/images/shifty-demo.png" alt="" />
+            </div>
+          }
+          links={[
+            {
+              label: "Live demo",
+              href: "https://shifty-demo.onrender.com/",
+              icon: "open_in_new",
+            },
+            {
+              label: "GitHub",
+              href: "https://github.com/hiltunenjuho/shifty-demo",
+              icon: "code",
+            },
+          ]}
+        />
         <ProjectCard
           title="knowdium!"
           eyebrow={isFinnish ? "VERKKOTRIVIAPELI" : "WEB TRIVIA GAME"}

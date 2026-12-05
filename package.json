@@ -1,7 +1,9 @@
 {
-  "name": "juho-hiltunen-portfolio",
+  "name": "hiltunenjuho-portfolio",
+  "description": "Juho Hiltunen's React and TypeScript software development portfolio.",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

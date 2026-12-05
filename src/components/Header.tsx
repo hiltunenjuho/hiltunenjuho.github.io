@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useSitePreferences } from "../sitePreferences";
 import type { Locale } from "../sitePreferences";
 import type { PageId } from "../types";
+import { AppSwitcher } from "./AppSwitcher";
 
 interface HeaderProps {
   activePage: PageId;
@@ -46,8 +47,6 @@ export function Header({ activePage, onNavigate, onOpenGeneralInfo }: HeaderProp
   const { locale, setLocale } = useSitePreferences();
   const isFinnish = locale === "fi";
   const headerRef = useRef<HTMLElement | null>(null);
-  const logoButtonRef = useRef<HTMLButtonElement | null>(null);
-  const [appMenuOpen, setAppMenuOpen] = useState(false);
 
   useEffect(() => {
     function updateHeader() {
@@ -106,113 +105,30 @@ export function Header({ activePage, onNavigate, onOpenGeneralInfo }: HeaderProp
     };
   }, []);
 
-  useEffect(() => {
-    if (!appMenuOpen) {
-      return;
-    }
-
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key !== "Escape") {
-        return;
-      }
-
-      setAppMenuOpen(false);
-      logoButtonRef.current?.focus();
-    }
-
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [appMenuOpen]);
-
   return (
     <>
-      {appMenuOpen && (
-        <button
-          type="button"
-          className="appSwitcherBackdrop"
-          aria-label={isFinnish ? "Sulje sovellusvalikko" : "Close application menu"}
-          tabIndex={-1}
-          onClick={() => {
-            setAppMenuOpen(false);
-            logoButtonRef.current?.focus();
-          }}
-        />
-      )}
       <div id="mainHeaderSlot">
       <header ref={headerRef} id="mainHeader">
-        <button
-          ref={logoButtonRef}
-          id="logo"
-          type="button"
-          className="appSwitcherToggle"
-          aria-label={
-            appMenuOpen
-              ? isFinnish ? "Sulje sovellusvalikko" : "Close application menu"
-              : isFinnish ? "Avaa sovellusvalikko" : "Open application menu"
-          }
-          aria-expanded={appMenuOpen}
-          aria-controls="appSwitcherMenu"
-          onClick={() => {
-            setAppMenuOpen((open) => !open);
+        <AppSwitcher
+          currentApp="portfolio"
+          labels={{
+            open: isFinnish ? "Avaa sovellusvalikko" : "Open applications menu",
+            close: isFinnish ? "Sulje sovellusvalikko" : "Close applications menu",
+            menu: isFinnish ? "Sovellukset" : "Applications",
+            hint: isFinnish ? "Kokeile muita sovelluksiani!" : "Try my other apps!",
+            portfolio: "Portfolio",
+            pharmacy: "Pharmacy Finder",
+            knowdium: "knowdium!",
+            shifty: "Shifty",
           }}
-        >
-          <img
-            className="appSwitcherToggleImage"
-            src="/assets/images/logo.svg"
-            alt=""
-          />
-        </button>
-        {!appMenuOpen && (
-          <div className="appSwitcherHint" aria-hidden="true">
-            <svg viewBox="0 0 16 16">
-              <path d="m4 10 4-4 4 4" />
-            </svg>
-            <span>{isFinnish ? "Tutustu muihin projekteihini" : "Explore my other projects"}</span>
-          </div>
-        )}
-        <nav
-          className="appSwitcherMenu"
-          id="appSwitcherMenu"
-          aria-label={isFinnish ? "Sovellukset" : "Applications"}
-          hidden={!appMenuOpen}
-        >
-          <a
-            className="appSwitcherItem"
-            href="https://hiltunenjuho.github.io/"
-            aria-current="page"
-          >
-            <img className="appSwitcherLogo" src="/assets/images/logo.svg" alt="" />
-            <span className="appSwitcherName appSwitcherNamePortfolio">
-              {isFinnish ? "Portfolio Website" : "Portfolio Website"}
-            </span>
-          </a>
-          <a
-            className="appSwitcherItem"
-            href="https://hiltunenjuho.github.io/nearest-pharmacy-web/"
-          >
-            <img
-              className="appSwitcherLogo"
-              src="/assets/images/pharmacy-finder-logo.svg"
-              alt=""
-            />
-            <span className="appSwitcherName appSwitcherNamePharmacy">Pharmacy Finder</span>
-          </a>
-          <a
-            className="appSwitcherItem"
-            href="https://hiltunenjuho.github.io/knowdium/"
-          >
-            <img
-              className="appSwitcherLogo"
-              src="/assets/images/knowdium-logo.svg"
-              alt=""
-            />
-            <img
-              className="appSwitcherKnowdiumWordmark"
-              src="/assets/images/Honk-styled-text-transparent-1x-319x81px.png"
-              alt="knowdium!"
-            />
-          </a>
-        </nav>
+          assets={{
+            portfolio: "/assets/images/logo.svg",
+            pharmacy: "/assets/images/pharmacy-finder-logo.svg",
+            knowdium: "/assets/images/knowdium-logo.svg",
+            knowdiumWordmark: "/assets/images/Honk-styled-text-transparent-1x-319x81px.png",
+            shifty: "/assets/images/shifty-logo.svg",
+          }}
+        />
         <div id="headerTabsetContainer">
           <nav
             className="tabset"
@@ -251,7 +167,7 @@ export function Header({ activePage, onNavigate, onOpenGeneralInfo }: HeaderProp
           />
         </div>
       </header>
-      {activePage === "home" && !appMenuOpen && (
+      {activePage === "home" && (
         <button
           className="homeInfoButton"
           type="button"

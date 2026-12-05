@@ -66,6 +66,10 @@ const technologyDescriptions = {
     fi: "Google-palvelu paikkojen, kuten yritysten ja osoitteiden, hakemiseen sovelluksessa.",
     en: "A Google service for searching places such as businesses and addresses in an app.",
   },
+  Groq: {
+    fi: "Palvelu, jonka kautta sovellus voi käyttää nopeita suuria kielimalleja.",
+    en: "A service that lets applications use fast large language models.",
+  },
   HTML: {
     fi: "Merkintäkieli, jolla määritellään verkkosivun sisältö ja rakenne.",
     en: "The markup language used to define the content and structure of a web page.",
@@ -73,6 +77,14 @@ const technologyDescriptions = {
   JavaScript: {
     fi: "Ohjelmointikieli, jolla lisätään verkkosivuille toimintaa ja vuorovaikutusta.",
     en: "A programming language used to add behavior and interactivity to websites.",
+  },
+  JWT: {
+    fi: "Allekirjoitettu tokenimuoto käyttäjien tunnistamiseen rajapinnoissa.",
+    en: "A signed token format used to authenticate API requests.",
+  },
+  Neon: {
+    fi: "Pilvipalvelu PostgreSQL-tietokannoille, kehityshaaroille ja skaalaamiselle.",
+    en: "A cloud service for PostgreSQL databases, development branches, and scaling.",
   },
   "Node.js": {
     fi: "Ympäristö JavaScript-ohjelmien suorittamiseen selaimen ulkopuolella.",
@@ -86,6 +98,10 @@ const technologyDescriptions = {
     fi: "Verkkosovellus, jonka voi asentaa ja jota voi käyttää sovelluksen tapaan.",
     en: "A website that can be installed and used more like an app.",
   },
+  Playwright: {
+    fi: "Selain- ja integraatiotestien automaatiotyökalu.",
+    en: "A tool for automating browser and integration tests.",
+  },
   PostgreSQL: {
     fi: "Avoimen lähdekoodin relaatiotietokanta tietojen järjestämiseen ja tallentamiseen.",
     en: "An open-source relational database for organizing and storing data.",
@@ -97,6 +113,10 @@ const technologyDescriptions = {
   React: {
     fi: "Kirjasto interaktiivisten verkkokäyttöliittymien rakentamiseen osista.",
     en: "A library for building interactive web interfaces from reusable pieces.",
+  },
+  Render: {
+    fi: "Pilvialusta verkkopalvelujen, rajapintojen ja staattisten sovellusten julkaisuun.",
+    en: "A cloud platform for hosting web services, APIs, and static applications.",
   },
   "React Router": {
     fi: "Työkalu verkkosovelluksen eri näkymien ja osoitteiden väliseen navigointiin.",
@@ -150,6 +170,10 @@ const technologyDescriptions = {
     fi: "Työkalu verkkosovelluksen kehityspalvelimen ja tuotantoversion rakentamiseen.",
     en: "A tool for running a web app during development and building its production version.",
   },
+  Vitest: {
+    fi: "Nopea JavaScript- ja TypeScript-projektien testauskehys.",
+    en: "A fast testing framework for JavaScript and TypeScript projects.",
+  },
   WebGL: {
     fi: "Selaintekniikka kolmiulotteisen grafiikan piirtämiseen.",
     en: "A browser technology for drawing 3D graphics.",
@@ -185,15 +209,20 @@ const technologyColors: Record<string, string> = {
   "GitHub Pages": "#F0F6FC",
   "Google OAuth 2.0": "#4285F4",
   "Google Places API": "#4285F4",
+  Groq: "#F55036",
   HTML: "#E34F26",
   JavaScript: "#F7DF1E",
+  JWT: "#000000",
+  Neon: "#00E599",
   "Node.js": "#5FA04E",
   OpenAPI: "#6BA539",
   PWA: "#5A0FC8",
+  Playwright: "#2EAD33",
   PostgreSQL: "#4169E1",
   Python: "#3776AB",
   React: "#61DAFB",
   "React Router": "#CA4245",
+  Render: "#46E3B7",
   "REST APIs": "#26A69A",
   Swift: "#F05138",
   SwiftUI: "#F05138",
@@ -205,6 +234,7 @@ const technologyColors: Record<string, string> = {
   TypeScript: "#3178C6",
   URLSession: "#F05138",
   Vite: "#646CFF",
+  Vitest: "#6E9F18",
   WebGL: "#990000",
   "Web Workers": "#7D8590",
   Wrangler: "#F38020",

@@ -25,6 +25,8 @@ const techStackCategories: Record<TechStackCategory, Technology[]> = {
     "React Router",
     "SwiftUI",
     "TanStack Query",
+    "Transformers.js",
+    "Web Workers",
   ],
   backend: [
     ".NET",
@@ -33,9 +35,22 @@ const techStackCategories: Record<TechStackCategory, Technology[]> = {
     "Google OAuth 2.0",
     "OpenAPI",
     "REST APIs",
+    "Cloudflare Workers",
+    "JWT",
+    "Groq",
   ],
-  data: ["Entity Framework Core", "PostgreSQL"],
-  testingTools: ["Docker", "Git", "GitHub", "Wrangler", "xUnit"],
+  data: ["Entity Framework Core", "PostgreSQL", "Neon"],
+  testingTools: [
+    "Docker",
+    "Git",
+    "GitHub",
+    "GitHub Actions",
+    "Wrangler",
+    "xUnit",
+    "Playwright",
+    "Vitest",
+    "Render",
+  ],
 };
 
 export function AboutPage() {

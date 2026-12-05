@@ -1,57 +1,95 @@
-<p align="center">
-  <img src="public/assets/images/android-chrome-512x512.png" alt="Juho Hiltunen logo" width="112">
-</p>
+# Juho Hiltunen Portfolio
 
-<h1 align="center">Juho M. Hiltunen</h1>
+A concise React and TypeScript portfolio presenting selected software projects,
+skills, background, and contact links.
 
-<p align="center">
-  Software developer · product-minded builder · problem solver<br>
-  <a href="https://hiltunenjuho.github.io/"><strong>Visit the live portfolio</strong></a>
-</p>
+## Live Site and Status
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-149ECA?style=flat&logo=react&logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite">
-  <img src="https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222?style=flat&logo=githubpages&logoColor=white" alt="Hosted on GitHub Pages">
-</p>
-
-## About
-
-This portfolio presents selected software projects, my approach to problem-solving, and ways to get in touch. It is built as a small React and TypeScript application, with reusable components for navigation, content panels, project cards, and carousels. The header includes a branded app switcher linking to this portfolio, Pharmacy Finder, and Knowdium.
-
-The site supports English and Finnish, with Finnish selected automatically for Finnish-language browsers and English for other languages. Visitors can switch languages at any time using the header control, including on mobile. The portfolio always uses a dark theme. Carousel cards can be navigated with the larger arrow buttons, clickable position indicators, keyboard arrows, or touch swipes.
-
-## Selected work
-
-- **[Pharmacy Finder](https://hiltunenjuho.github.io/nearest-pharmacy-web/):** a live web demo for finding nearby pharmacies, checking available opening information, and planning a route. The project also includes a SwiftUI iOS app: [web source](https://github.com/hiltunenjuho/nearest-pharmacy-web) · [iOS source](https://github.com/hiltunenjuho/nearest-pharmacy-ios).
-- **[Portfolio](https://hiltunenjuho.github.io/):** an interactive site for selected work and background, with source in the [portfolio repository](https://github.com/hiltunenjuho/hiltunenjuho.github.io).
-- **[Knowdium](https://hiltunenjuho.github.io/knowdium/):** a playable multilingual trivia game with three modes, live questions and optional in-browser translation. [Source code](https://github.com/hiltunenjuho/knowdium).
+Published at **[hiltunenjuho.github.io](https://hiltunenjuho.github.io/)**.
 
 ## Screenshots
 
 <p align="center">
-  <img src="./public/assets/images/pharmacy-finder-dark.png" alt="Pharmacy Finder web demo in dark theme" width="49%">
-  <img src="./public/assets/images/pharmacy-finder-light.png" alt="Pharmacy Finder web demo in light theme" width="49%">
+  <img src="./public/assets/images/portfolio-preview.png" alt="Portfolio desktop homepage" width="49%">
+  <img src="./public/assets/images/knowdium-home.png" alt="Knowdium project preview" width="49%">
 </p>
-<p align="center"><em>Pharmacy Finder's live web demo in dark and light themes.</em></p>
 
-<p align="center">
-  <img src="./public/assets/images/portfolio-preview.png" alt="Portfolio homepage on desktop" width="49%">
-  <img src="./public/assets/images/knowdium-home.png" alt="Knowdium's English-language desktop home page" width="49%">
-</p>
-<p align="center"><em>Portfolio homepage and Knowdium's English-language home page.</em></p>
+## Key Features
 
-## Live website
+- Dark portfolio presentation with reusable navigation, project cards, content
+  panels, and carousels
+- English and Finnish content, with initial language based on the browser
+- Responsive project carousel with buttons, position indicators, keyboard
+  arrows, and touch swipes
+- Project links to Shifty, Pharmacy Finder, and Knowdium demos and repositories
+- SEO metadata, structured person data, social preview images, and a noscript
+  fallback
 
-The portfolio is published on GitHub Pages: **[hiltunenjuho.github.io](https://hiltunenjuho.github.io/)**.
-Explore the live site for selected projects, background, and contact details; project cards link
-directly to available demos and source repositories.
+## Selected Work
 
-## Deployment
+- **[Shifty](https://shifty-demo.onrender.com/):** full-stack shift-planning
+  demo with employee requests, time tracking, insights, and an AI suggestion
+  validation and approval workflow
+  ([source](https://github.com/hiltunenjuho/shifty-demo)). Its card lists React,
+  TypeScript, Vite, Tailwind CSS and PWA on the frontend; .NET, ASP.NET Core,
+  C#, JWT, Groq and REST APIs on the backend; and Entity Framework Core,
+  PostgreSQL, Neon, Playwright, Docker and Render for data, testing and
+  deployment.
+- **[Pharmacy Finder](https://hiltunenjuho.github.io/nearest-pharmacy-web/):**
+  companion web and SwiftUI apps for nearby pharmacy searches
+  ([web source](https://github.com/hiltunenjuho/nearest-pharmacy-web),
+  [iOS source](https://github.com/hiltunenjuho/nearest-pharmacy-ios))
+- **[Knowdium](https://hiltunenjuho.github.io/knowdium/):** multilingual browser
+  trivia game ([source](https://github.com/hiltunenjuho/knowdium))
+- **[Portfolio source](https://github.com/hiltunenjuho/hiltunenjuho.github.io)**
 
-The GitHub Actions workflow builds the app and publishes the `dist` directory to GitHub Pages when changes are pushed to `main`. Set the repository's Pages source to **GitHub Actions** to enable the workflow.
+## Technology Stack
+
+- React 19 and TypeScript
+- Vite 6
+- GitHub Pages and GitHub Actions
+
+## Architecture and Code Layout
+
+```text
+public/assets/   Static images, branding, icons, and manifest assets
+src/components/  Reusable interface and project presentation components
+src/pages/       Portfolio page-level content
+styles/          Global styling
+index.html       SEO, icon, analytics, and application document metadata
+```
+
+## Requirements and Local Setup
+
+Use Node.js 22 and npm, matching the deployment workflow.
+
+```bash
+npm ci
+npm run dev
+```
+
+No application secrets or environment variables are required. Google Fonts and
+the configured Umami analytics script are loaded by the browser; local content
+and credentials must not be added to frontend files.
+
+## Type-check and Build
+
+```bash
+npm run typecheck
+npm run build
+npm run preview
+```
+
+There is no automated test or lint script in this repository.
+
+## GitHub Actions and Deployment
+
+`.github/workflows/deploy.yml` runs on `main` pushes or manual dispatch. It
+uses Node.js 22, installs with `npm ci`, builds the application, uploads
+`dist`, and deploys it to GitHub Pages. Configure the repository's Pages source
+as **GitHub Actions**.
 
 ## License
 
-The website source code is licensed under the [MIT License](./LICENSE). Personal content and branding are not included.
+The website source is licensed under the [MIT License](./LICENSE). Personal
+content and branding remain the owner's intellectual property.
