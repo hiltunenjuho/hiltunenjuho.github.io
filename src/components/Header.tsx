@@ -116,10 +116,10 @@ export function Header({ activePage, onNavigate, onOpenGeneralInfo }: HeaderProp
             close: isFinnish ? "Sulje sovellusvalikko" : "Close applications menu",
             menu: isFinnish ? "Sovellukset" : "Applications",
             hint: isFinnish ? "Kokeile muita sovelluksiani!" : "Try my other apps!",
-            portfolio: "Portfolio",
+            portfolio: "Portfolio Website",
             pharmacy: "Pharmacy Finder",
             knowdium: "knowdium!",
-            shifty: "Shifty",
+            shifty: "shifty",
           }}
           assets={{
             portfolio: "/assets/images/logo.svg",
