@@ -58,114 +58,114 @@ export function AboutPage() {
   const isFinnish = locale === "fi";
   const aboutCards = isFinnish
     ? [
-        <>
-          <p className="aboutCardEyebrow">01 / FULL STACK</p>
-          <h2 className="aboutCardTitle">
-            Käyttöliittymästä <span className="yellowText pulsingText">taustapalveluihin</span>
-          </h2>
-          <p>
-            Rakennan kokonaisia web-ratkaisuja: käyttöliittymiä, rajapintoja, taustapalveluita ja
-            dataa käsitteleviä toimintoja.
-          </p>
-          <p>
-            Tavoitteeni on jatkuvasti syventää osaamistani ja työkalupakkiani. Nautin kunnon haasteesta, joka mahdollistaa samalla erittäin nopean oppimiskykyni.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">02 / LIIKETOIMINTAYMMÄRRYS</p>
-          <h2 className="aboutCardTitle">
-            Tekniikka alkaa <span className="yellowText pulsingText">oikeasta tarpeesta</span>
-          </h2>
-          <p>
-            Ymmärrän asiakkaan tarpeet, työnkulut ja liiketoiminnan tavoitteet. Sen pohjalta rakennan
-            ratkaisuja, jotka toimivat teknisesti ja helpottavat oikeaa arkea.
-          </p>
-          <p>
-            Tiedän myös, että hyvä ratkaisu syntyy siitä, että ymmärtää ensin, miksi sitä tarvitaan.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">03 / MYYNTI JA VIESTINTÄ</p>
-          <h2 className="aboutCardTitle">
-            Osaan kuunnella — ja <span className="yellowText pulsingText">kertoa hyödyt.</span>
-          </h2>
-          <p>
-            Myynti- ja asiakastyö on opettanut kysymään oikeat kysymykset, tunnistamaan tarpeet ja
-            selittämään ratkaisut ymmärrettävästi.
-          </p>
-          <p>
-            Yhdistän teknisen toteutuksen ja asiakkaan näkökulman — vahva pohja myös konsultointiin.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">04 / INTEGRAATIOT JA AI</p>
-          <h2 className="aboutCardTitle">
-            Yhdistän järjestelmät ja <span className="yellowText pulsingText">sujuvoitan työtä.</span>
-          </h2>
-          <p>
-            Rakennan API-integraatioita ja automatisoin toistuvia prosesseja. Hyödynnän AI:ta, kun
-            siitä on konkreettista apua datalle, työkaluille tai työnkuluille.
-          </p>
-          <p>
-            Tavoitteena ei ole hype, vaan ratkaisu, joka helpottaa arkea.
-          </p>
-        </>,
-      ]
+      <>
+        <p className="aboutCardEyebrow">01 / FULL STACK</p>
+        <h2 className="aboutCardTitle">
+          Käyttöliittymästä <span className="yellowText pulsingText">taustapalveluihin</span>
+        </h2>
+        <p>
+          Rakennan kokonaisia web-ratkaisuja: käyttöliittymiä, rajapintoja, taustapalveluita ja
+          dataa käsitteleviä toimintoja.
+        </p>
+        <p>
+          Tavoitteeni on jatkuvasti syventää osaamistani ja työkalupakkiani. Nautin kunnon haasteesta, joka mahdollistaa samalla erittäin nopean oppimiskykyni.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">02 / LIIKETOIMINTAYMMÄRRYS</p>
+        <h2 className="aboutCardTitle">
+          Tekniikka alkaa <span className="yellowText pulsingText">oikeasta tarpeesta</span>
+        </h2>
+        <p>
+          Ymmärrän asiakkaan tarpeet, työnkulut ja liiketoiminnan tavoitteet. Sen pohjalta rakennan
+          ratkaisuja, jotka toimivat teknisesti ja helpottavat oikeaa arkea.
+        </p>
+        <p>
+          Tiedän myös, että hyvä ratkaisu syntyy siitä, että ymmärtää ensin, miksi sitä tarvitaan.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">03 / MYYNTI JA VIESTINTÄ</p>
+        <h2 className="aboutCardTitle">
+          Osaan kuunnella — ja <span className="yellowText pulsingText">kertoa hyödyt.</span>
+        </h2>
+        <p>
+          Myynti- ja asiakastyö on opettanut kysymään oikeat kysymykset, tunnistamaan tarpeet ja
+          selittämään ratkaisut ymmärrettävästi.
+        </p>
+        <p>
+          Yhdistän teknisen toteutuksen ja asiakkaan näkökulman — vahva pohja myös konsultointiin.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">04 / INTEGRAATIOT JA AI</p>
+        <h2 className="aboutCardTitle">
+          Yhdistän järjestelmät ja <span className="yellowText pulsingText">sujuvoitan työtä.</span>
+        </h2>
+        <p>
+          Rakennan API-integraatioita ja automatisoin toistuvia prosesseja. Hyödynnän AI:ta, kun
+          siitä on konkreettista apua datalle, työkaluille tai työnkuluille.
+        </p>
+        <p>
+          Tavoitteena ei ole hype, vaan ratkaisu, joka helpottaa arkea.
+        </p>
+      </>,
+    ]
     : [
-        <>
-          <p className="aboutCardEyebrow">01 / FULL STACK</p>
-          <h2 className="aboutCardTitle">
-            From the interface to the <span className="yellowText pulsingText">backend</span>
-          </h2>
-          <p>
-            I build complete web solutions: user interfaces, APIs, backend services, and data
-            workflows.
-          </p>
-          <p>
-            My goal is to constantly deepen my skillset and toolkit. I love a good challenge, which also enables me to learn incredibly fast.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">02 / BUSINESS UNDERSTANDING</p>
-          <h2 className="aboutCardTitle">
-            Good software starts with <span className="yellowText pulsingText">a real need</span>
-          </h2>
-          <p>
-            I understand customer needs, day-to-day workflows, and business goals. That helps me
-            build solutions that work technically and make a real difference.
-          </p>
-          <p>
-            Before choosing how to build, I want to understand why the solution is needed.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">03 / SALES & COMMUNICATION</p>
-          <h2 className="aboutCardTitle">
-            I listen first — then <span className="yellowText pulsingText">make the value clear.</span>
-          </h2>
-          <p>
-            My sales and customer-facing experience has taught me to ask good questions, spot needs,
-            and explain solutions in plain language.
-          </p>
-          <p>
-            I connect the technical work to the customer’s perspective — a strong fit for consulting,
-            too.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">04 / INTEGRATIONS & AI</p>
-          <h2 className="aboutCardTitle">
-            I connect systems and <span className="yellowText pulsingText">make work flow.</span>
-          </h2>
-          <p>
-            I build API integrations and automate repetitive workflows. I use AI where it can make a
-            practical difference to data, tools, or the way people work.
-          </p>
-          <p>
-            The goal isn’t hype. It’s a solution that makes someone’s work easier.
-          </p>
-        </>,
-      ];
+      <>
+        <p className="aboutCardEyebrow">01 / FULL STACK</p>
+        <h2 className="aboutCardTitle">
+          From the interface to the <span className="yellowText pulsingText">backend</span>
+        </h2>
+        <p>
+          I build complete web solutions: user interfaces, APIs, backend services, and data
+          workflows.
+        </p>
+        <p>
+          My goal is to constantly deepen my skillset and toolkit. I love a good challenge, which also enables me to learn incredibly fast.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">02 / BUSINESS UNDERSTANDING</p>
+        <h2 className="aboutCardTitle">
+          Good software starts with <span className="yellowText pulsingText">a real need</span>
+        </h2>
+        <p>
+          I understand customer needs, day-to-day workflows, and business goals. That helps me
+          build solutions that work technically and make a real difference.
+        </p>
+        <p>
+          Before choosing how to build, I want to understand why the solution is needed.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">03 / SALES & COMMUNICATION</p>
+        <h2 className="aboutCardTitle">
+          I listen first — then <span className="yellowText pulsingText">make the value clear.</span>
+        </h2>
+        <p>
+          My sales and customer-facing experience has taught me to ask good questions, spot needs,
+          and explain solutions in plain language.
+        </p>
+        <p>
+          I connect the technical work to the customer’s perspective — a strong fit for consulting,
+          too.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">04 / INTEGRATIONS & AI</p>
+        <h2 className="aboutCardTitle">
+          I connect systems and <span className="yellowText pulsingText">make work flow.</span>
+        </h2>
+        <p>
+          I build API integrations and automate repetitive workflows. I use AI where it can make a
+          practical difference to data, tools, or the way people work.
+        </p>
+        <p>
+          The goal isn’t hype. It’s a solution that makes someone’s work easier.
+        </p>
+      </>,
+    ];
 
   return (
     <>
@@ -179,7 +179,7 @@ export function AboutPage() {
             alt="Juho M. Hiltunen"
             width="320"
             height="320"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </div>
