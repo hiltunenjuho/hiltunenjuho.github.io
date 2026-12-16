@@ -18,6 +18,10 @@ const technologyDescriptions = {
     fi: "Ohjelmointikieli, jolla rakennetaan sovelluksia ja palveluita.",
     en: "A programming language used to build applications and services.",
   },
+  "Canvas API": {
+    fi: "Selainrajapinta grafiikan piirtämiseen ja kuvadatan pikselitason käsittelyyn selaimessa.",
+    en: "A browser API for drawing graphics and analyzing image data at the pixel level.",
+  },
   "Cloudflare Workers": {
     fi: "Palvelu, jolla voi suorittaa pieniä ohjelmia verkossa ilman oman palvelimen ylläpitoa.",
     en: "A service for running small programs online without managing a server.",
@@ -182,6 +186,10 @@ const technologyDescriptions = {
     fi: "Selainominaisuus, jolla raskasta työtä voi tehdä taustalla hidastamatta käyttöliittymää.",
     en: "A browser feature for running background tasks without slowing down the interface.",
   },
+  "WebRTC": {
+    fi: "Selaintekniikka reaaliaikaiseen suoraan ääni-, video- ja datayhteyteen laitteiden välillä ilman välipalvelinta.",
+    en: "A browser technology for real-time peer-to-peer audio, video, and data streaming between devices.",
+  },
   Wrangler: {
     fi: "Cloudflaren komentorivityökalu Worker-sovellusten kehitykseen ja julkaisuun.",
     en: "Cloudflare's command-line tool for developing and deploying Worker applications.",
@@ -197,6 +205,7 @@ export type Technology = keyof typeof technologyDescriptions;
 const technologyColors: Record<string, string> = {
   "ASP.NET Core": "#512BD4",
   "C#": "#68217A",
+  "Canvas API": "#E34F26",
   "Cloudflare Workers": "#F38020",
   "Core Location": "#F05138",
   "CSS": "#1572B6",
@@ -237,6 +246,7 @@ const technologyColors: Record<string, string> = {
   Vitest: "#6E9F18",
   WebGL: "#990000",
   "Web Workers": "#7D8590",
+  "WebRTC": "#333333",
   Wrangler: "#F38020",
   xUnit: "#512BD4",
 };
@@ -448,9 +458,8 @@ export function TechBadge({ technology, compact = false }: TechBadgeProps) {
           <div
             ref={setTooltipElement}
             id={tooltipId}
-            className={`techTooltip${closing ? " techTooltipClosing" : ""}${
-              pinned ? " techTooltipPinned" : ""
-            }`}
+            className={`techTooltip${closing ? " techTooltipClosing" : ""}${pinned ? " techTooltipPinned" : ""
+              }`}
             style={tooltipStyle}
             data-placement={position.placement}
             role={pinned ? "dialog" : "tooltip"}

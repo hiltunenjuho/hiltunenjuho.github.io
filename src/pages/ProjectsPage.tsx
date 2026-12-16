@@ -60,18 +60,18 @@ function ProjectCard({
             .filter((category) => technologies[category].length > 0)
             .map((category) => (
               <div className="projectTechGroup" key={category}>
-              <h3>
-                {isFinnish
-                  ? technologyCategoryLabels[category].fi
-                  : technologyCategoryLabels[category].en}
-              </h3>
+                <h3>
+                  {isFinnish
+                    ? technologyCategoryLabels[category].fi
+                    : technologyCategoryLabels[category].en}
+                </h3>
                 <ul
                   className="projectTechBadges"
-                aria-label={
-                  isFinnish
-                    ? `${technologyCategoryLabels[category].fi}-teknologiat`
-                    : `${technologyCategoryLabels[category].en} technologies`
-                }
+                  aria-label={
+                    isFinnish
+                      ? `${technologyCategoryLabels[category].fi}-teknologiat`
+                      : `${technologyCategoryLabels[category].en} technologies`
+                  }
                 >
                   {technologies[category].map((technology) => (
                     <li key={technology}>
@@ -102,62 +102,62 @@ export function ProjectsPage() {
   const isFinnish = locale === "fi";
   const projectSlides = isFinnish
     ? [
-        <>
-          <p className="aboutCardEyebrow">01 / PROJEKTEJA</p>
-          <h2 className="aboutCardTitle">
-            Täältä löydät <span className="yellowText pulsingText">live demot</span>
-          </h2>
-          <p>
-            Portfolion paras ja odotetuin osa! Turhat puheet sikseen.
-          </p>
-          <p>
-            Kokeile demoja, kurkista koodiin ja näe, mitä olen rakentanut. Mukana on valmiita
-            sovelluksia ja uusia kokeiluja.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">02 / LISÄÄ ON TULOSSA</p>
-          <h2 className="aboutCardTitle">
-            Lisää projekteja <span className="yellowText pulsingText">tulossa pian!</span>
-          </h2>
-          <p>
-            Rakennan jatkuvasti lisää, ideoita on valtava määrä! Julkaisen mielenkiintoisia projekteja
-            pian, joten pysythän kuulolla!
-          </p>
-          <p>
-            Uusin julkaistu projekti on Shifty. Kokeile AI-avusteista vuorosuunnittelua myös
-            työntekijäroolissa.
-          </p>
-        </>,
-      ]
+      <>
+        <p className="aboutCardEyebrow">01 / PROJEKTEJA</p>
+        <h2 className="aboutCardTitle">
+          Täältä löydät <span className="yellowText pulsingText">live demot</span>
+        </h2>
+        <p>
+          Portfolion paras ja odotetuin osa! Turhat puheet sikseen.
+        </p>
+        <p>
+          Kokeile demoja, kurkista koodiin ja näe, mitä olen rakentanut. Mukana on valmiita
+          sovelluksia ja uusia kokeiluja.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">02 / LISÄÄ ON TULOSSA</p>
+        <h2 className="aboutCardTitle">
+          Lisää projekteja <span className="yellowText pulsingText">tulossa pian!</span>
+        </h2>
+        <p>
+          Rakennan jatkuvasti lisää, ideoita on valtava määrä! Julkaisen mielenkiintoisia projekteja
+          pian, joten pysythän kuulolla!
+        </p>
+        <p>
+          Uusin julkaistu projekti on Shifty. Kokeile AI-avusteista vuorosuunnittelua myös
+          työntekijäroolissa.
+        </p>
+      </>,
+    ]
     : [
-        <>
-          <p className="aboutCardEyebrow">01 / PROJECTS</p>
-          <h2 className="aboutCardTitle">
-            The corner of <span className="yellowText pulsingText">live demos</span>
-          </h2>
-          <p>
-            The best part of a portfolio: less talk, more action.
-          </p>
-          <p>
-            Try the demos, take a look at the code, and see what I've built. Both ready apps and
-            new experiments are included.
-          </p>
-        </>,
-        <>
-          <p className="aboutCardEyebrow">02 / MORE ON THE WAY</p>
-          <h2 className="aboutCardTitle">
-            More projects <span className="yellowText pulsingText">coming soon!</span>
-          </h2>
-          <p>
-            I'm constantly building more, there are so many ideas! I will release interesting
-            projects soon, so stay tuned!
-          </p>
-          <p>
-            My latest release is Shifty — try the AI-assisted planning flow from both demo roles.
-          </p>
-        </>,
-      ];
+      <>
+        <p className="aboutCardEyebrow">01 / PROJECTS</p>
+        <h2 className="aboutCardTitle">
+          The corner of <span className="yellowText pulsingText">live demos</span>
+        </h2>
+        <p>
+          The best part of a portfolio: less talk, more action.
+        </p>
+        <p>
+          Try the demos, take a look at the code, and see what I've built. Both ready apps and
+          new experiments are included.
+        </p>
+      </>,
+      <>
+        <p className="aboutCardEyebrow">02 / MORE ON THE WAY</p>
+        <h2 className="aboutCardTitle">
+          More projects <span className="yellowText pulsingText">coming soon!</span>
+        </h2>
+        <p>
+          I'm constantly building more, there are so many ideas! I will release interesting
+          projects soon, so stay tuned!
+        </p>
+        <p>
+          My latest release is Shifty — try the AI-assisted planning flow from both demo roles.
+        </p>
+      </>,
+    ];
 
   return (
     <>
@@ -279,6 +279,38 @@ export function ProjectsPage() {
             {
               label: "iOS source",
               href: "https://github.com/hiltunenjuho/nearest-pharmacy-ios",
+              icon: "code",
+            },
+          ]}
+        />
+        <ProjectCard
+          title="Monitor Color Calibration Tool"
+          eyebrow={isFinnish ? "NÄYTÖN VÄRIKALIBROINTITYÖKALU" : "DISPLAY COLOR CALIBRATOR"}
+          description={
+            isFinnish
+              ? "Kalibroi Windows-näytön värit ja Intel Graphics Command Center -säätimet älypuhelimen kameralla. Yhdistä puhelin langattomasti QR-koodilla ja WebRTC:llä ilman erillistä sovellusta."
+              : "Calibrate Windows display colors and Intel Graphics Command Center sliders using a smartphone camera. Pair a phone wirelessly via QR code and WebRTC with no app install required."
+          }
+          technologies={{
+            frontend: ["React", "TypeScript", "Vite", "Tailwind CSS", "WebRTC", "Canvas API"],
+            backend: [],
+            other: ["Vitest", "GitHub Actions", "GitHub Pages"],
+          }}
+          href="https://github.io"
+          preview={
+            <div className="projectPreview" aria-hidden="true">
+              <img src="/assets/images/monitor-cc-tool.png" alt="" />
+            </div>
+          }
+          links={[
+            {
+              label: "Live demo",
+              href: "https://github.io",
+              icon: "open_in_new",
+            },
+            {
+              label: "GitHub",
+              href: "https://github.com",
               icon: "code",
             },
           ]}

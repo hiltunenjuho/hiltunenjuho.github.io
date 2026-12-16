@@ -41,6 +41,9 @@ Published at **[hiltunenjuho.github.io](https://hiltunenjuho.github.io/)**.
   [iOS source](https://github.com/hiltunenjuho/nearest-pharmacy-ios))
 - **[Knowdium](https://hiltunenjuho.github.io/knowdium/):** multilingual browser
   trivia game ([source](https://github.com/hiltunenjuho/knowdium))
+- **[Monitor Color Calibration Tool](https://github.io):** calibrates Windows
+  display colors and Intel Graphics Command Center settings using a smartphone
+  camera, wireless QR/WebRTC pairing, and WebRTC and Canvas API browser features
 - **[Portfolio source](https://github.com/hiltunenjuho/hiltunenjuho.github.io)**
 
 ## Technology Stack

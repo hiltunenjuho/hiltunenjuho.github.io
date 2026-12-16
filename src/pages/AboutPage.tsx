@@ -27,6 +27,8 @@ const techStackCategories: Record<TechStackCategory, Technology[]> = {
     "TanStack Query",
     "Transformers.js",
     "Web Workers",
+    "WebRTC",
+    "Canvas API",
   ],
   backend: [
     ".NET",
