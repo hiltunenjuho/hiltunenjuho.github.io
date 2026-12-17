@@ -296,7 +296,7 @@ export function ProjectsPage() {
             backend: [],
             other: ["Vitest", "GitHub Actions", "GitHub Pages"],
           }}
-          href="https://github.io"
+          href="https://hiltunenjuho.github.io/monitor-cc-tool/"
           preview={
             <div className="projectPreview" aria-hidden="true">
               <img src="/assets/images/monitor-cc-tool.png" alt="" />
@@ -305,12 +305,12 @@ export function ProjectsPage() {
           links={[
             {
               label: "Live demo",
-              href: "https://github.io",
+              href: "https://hiltunenjuho.github.io/monitor-cc-tool/",
               icon: "open_in_new",
             },
             {
               label: "GitHub",
-              href: "https://github.com",
+              href: "https://github.com/hiltunenjuho/monitor-cc-tool",
               icon: "code",
             },
           ]}
