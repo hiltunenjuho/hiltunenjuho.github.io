@@ -9,10 +9,16 @@ Published at **[hiltunenjuho.github.io](https://hiltunenjuho.github.io/)**.
 
 ## Screenshots
 
-<p align="center">
-  <img src="./public/assets/images/portfolio-preview.png" alt="Portfolio desktop homepage" width="49%">
-  <img src="./public/assets/images/knowdium-home.png" alt="Knowdium project preview" width="49%">
-</p>
+<div align="center" style="display: flex; flex-wrap: wrap; width: 100%; align-items: flex-start; justify-content: center; gap: 2rem; box-sizing: border-box;">
+  <figure style="display: flex; flex: 1 1 480px; width: 480px; max-width: 100%; flex-direction: column; margin: 0;">
+    <img src="./public/assets/images/portfolio-laptop-device.png" alt="Portfolio home page in a laptop display" style="display: block; width: 100%; height: auto; aspect-ratio: 10 / 7;">
+    <figcaption><i>"Home" page (desktop view)</i></figcaption>
+  </figure>
+  <figure style="display: flex; flex: 1 1 480px; width: 480px; max-width: 100%; flex-direction: column; margin: 0;">
+    <img src="./public/assets/images/portfolio-phone-device.png" alt="Portfolio About page on a mobile device" style="display: block; width: 100%; height: auto; aspect-ratio: 10 / 7;">
+    <figcaption><i>"About" page (mobile view)</i></figcaption>
+  </figure>
+</div>
 
 ## Key Features
 
