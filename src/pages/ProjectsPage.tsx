@@ -44,7 +44,7 @@ function ProjectCard({
   const { locale } = useSitePreferences();
   const isFinnish = locale === "fi";
   return (
-    <article className="group relative isolate flex w-[min(340px,82vw)] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface text-[1rem] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] transition-[border-color,transform,box-shadow] duration-200 hover:border-primary/40 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)] min-[801px]:hover:-translate-y-1">
+    <article className="group relative isolate flex w-[min(245px,66vw)] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface text-[1rem] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] transition-[border-color,transform,box-shadow] duration-200 hover:border-primary/40 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)] sm:w-[340px] min-[801px]:hover:-translate-y-1">
       <a
         className="absolute inset-0 z-1 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
         href={href}
@@ -59,18 +59,18 @@ function ProjectCard({
         <span className="size-2 rounded-full bg-white/15" />
       </div>
       {preview}
-      <div className="flex flex-1 flex-col p-4">
-        <h2 className="m-0 mb-[.45rem] font-display text-xl font-extrabold leading-[1.2] tracking-tight text-text-primary text-balance">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <h2 className="m-0 mb-[.45rem] font-display text-base font-extrabold leading-[1.2] tracking-tight text-text-primary text-balance sm:text-xl">
           {title}
         </h2>
         <p className="m-0 text-[.68rem] tracking-[.12em] text-primary font-code">{eyebrow}</p>
         <p
-          className="mt-[.55rem] mb-3 line-clamp-3 text-[.95rem] leading-normal text-text-muted"
+          className="mt-[.55rem] mb-3 line-clamp-2 text-xs leading-normal text-text-muted sm:line-clamp-3 sm:text-[.95rem]"
           title={description}
         >
           {description}
         </p>
-        <div className="relative z-2 mb-3 grid gap-2">
+        <div className="relative z-2 mb-2.5 grid gap-1.5 sm:mb-3 sm:gap-2">
           {(Object.keys(technologyCategoryLabels) as TechnologyCategory[])
             .filter((category) => technologies[category].length > 0)
             .map((category) => (
@@ -100,7 +100,7 @@ function ProjectCard({
         <div className="relative z-2 mt-auto flex flex-wrap gap-[.6rem]">
           {links.map(({ label, href, icon }, index) => (
             <a
-              className={`inline-flex items-center gap-[.35rem] rounded-lg border px-3 py-2 text-[.78rem] leading-[1.2] font-bold no-underline transition-[background-color,border-color,color,transform] duration-180 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary min-[801px]:hover:-translate-y-px ${index === 0 ? "border-primary bg-primary text-[#211C0D] hover:bg-[#ffe34d]" : "border-white/12 bg-white/5 text-text-primary hover:border-primary/40 hover:text-primary"}`}
+              className={`inline-flex items-center gap-[.35rem] rounded-lg border px-2.5 py-1.5 text-xs leading-[1.2] font-bold no-underline transition-[background-color,border-color,color,transform] duration-180 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary sm:px-3 sm:py-2 sm:text-[.78rem] min-[801px]:hover:-translate-y-px ${index === 0 ? "border-primary bg-primary text-[#211C0D] hover:bg-[#ffe34d]" : "border-white/12 bg-white/5 text-text-primary hover:border-primary/40 hover:text-primary"}`}
               href={href}
               key={label}
               target="_blank"
@@ -132,6 +132,7 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
   const focusWithinRef = useRef(false);
   const manuallyPausedRef = useRef(false);
   const manualPauseTimerRef = useRef<number | null>(null);
+  const isAutoScrollingRef = useRef(false);
   const dragRef = useRef({ pointerId: -1, startX: 0, startScrollLeft: 0, moved: false });
   const cards = Children.toArray(children);
 
@@ -196,7 +197,9 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
         if (halfWidth > 0 && scrollPosRef.current >= halfWidth) {
           scrollPosRef.current -= halfWidth;
         }
+        isAutoScrollingRef.current = true;
         viewport.scrollLeft = scrollPosRef.current;
+        isAutoScrollingRef.current = false;
       }
 
       animationFrame = window.requestAnimationFrame(glide);
@@ -232,8 +235,11 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
   }
 
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") {
+      return;
+    }
     beginManualInteraction();
-    if (event.pointerType !== "mouse" || event.button !== 0) {
+    if (event.button !== 0) {
       return;
     }
 
@@ -305,12 +311,15 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
         </div>
       </div>
       <div className="relative">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-background via-background/65 to-transparent backdrop-blur-[6px] mask-[linear-gradient(to_right,black_35%,transparent)] sm:w-28 md:w-44" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-background via-background/65 to-transparent backdrop-blur-[6px] mask-[linear-gradient(to_left,black_35%,transparent)] sm:w-28 md:w-44" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-linear-to-r from-background via-background/65 to-transparent backdrop-blur-[6px] mask-[linear-gradient(to_right,black_35%,transparent)] sm:w-28 md:w-44" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-linear-to-l from-background via-background/65 to-transparent backdrop-blur-[6px] mask-[linear-gradient(to_left,black_35%,transparent)] sm:w-28 md:w-44" aria-hidden="true" />
         <div
-          className="cursor-grab touch-pan-x overflow-x-auto pt-3 pb-12 scrollbar-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+          className="cursor-grab touch-pan-x touch-pan-y overflow-x-auto pt-3 pb-12 scrollbar-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
           ref={viewportRef}
           onScroll={() => {
+            if (!isAutoScrollingRef.current && dragRef.current.pointerId === -1) {
+              beginManualInteraction();
+            }
             if (manuallyPausedRef.current || dragRef.current.pointerId !== -1) {
               syncScrollPosition();
             }
@@ -341,7 +350,7 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
           <div className="flex w-max">
             {[0, 1].map((setIndex) => (
               <div
-                className="flex shrink-0 gap-7 pr-7"
+                className="flex shrink-0 gap-4 pr-4 sm:gap-7 sm:pr-7"
                 key={setIndex}
                 aria-hidden={setIndex === 1 ? true : undefined}
               >
