@@ -6,3 +6,4 @@ dist/
 .github/workflows/*
 !.github/workflows/deploy.yml
 CV - Juho Hiltunen.pdf
+codebase_dump.md

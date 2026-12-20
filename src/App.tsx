@@ -46,6 +46,10 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>(getInitialPage);
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const [dialogStack, setDialogStack] = useState<SiteDialog[]>([]);
+  const [showSplash, setShowSplash] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [splashFading, setSplashFading] = useState(false);
   const [keepHomeLayout, setKeepHomeLayout] = useState(activePage === "home");
   const [homeLayoutExiting, setHomeLayoutExiting] = useState(false);
   const [heroExitMinHeight, setHeroExitMinHeight] = useState<number | null>(null);
@@ -56,6 +60,20 @@ export default function App() {
   const activePageRef = useRef(activePage);
   activePageRef.current = activePage;
   const activeIndex = pageIds.indexOf(activePage);
+
+  useEffect(() => {
+    if (!showSplash) {
+      return;
+    }
+
+    const fadeTimer = window.setTimeout(() => setSplashFading(true), 1000);
+    const removeTimer = window.setTimeout(() => setShowSplash(false), 1300);
+
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, [showSplash]);
 
   useLayoutEffect(() => {
     const isFinnish = locale === "fi";
@@ -258,16 +276,28 @@ export default function App() {
       }}
     >
       <>
+        {showSplash && (
+          <div
+            className={`pointer-events-none fixed inset-0 z-50 grid place-items-center bg-background transition-opacity duration-300 ${splashFading ? "opacity-0" : "opacity-100"
+              }`}
+            aria-hidden="true"
+          >
+            <img
+              className="h-44 w-44 animate-[splashLogoEnter_.5s_cubic-bezier(.22,1,.36,1)_both] object-contain sm:h-60 sm:w-60"
+              src="/assets/images/logo.svg"
+              alt=""
+            />
+          </div>
+        )}
         <Header
           activePage={activePage}
           onNavigate={navigateToPage}
           onOpenGeneralInfo={() => setDialogStack(["general"])}
         />
         <main
-          className={`production${keepHomeLayout ? " home-layout" : ""}${
-            activePage === "home" ? " home-view" : ""
-          }${activePage === "about" ? " about-view" : ""
-          }`}
+          className={`production${keepHomeLayout ? " home-layout" : ""}${activePage === "home" ? " home-view" : ""
+            }${activePage === "about" ? " about-view" : ""
+            }`}
         >
           <div
             id="pageStage"

@@ -86,20 +86,20 @@ export function CardCarousel({ id, label, cards }: CardCarouselProps) {
 
   return (
     <div
-      className="aboutCarousel cardCarousel"
+      className="mt-6 w-(--contentWidth) max-w-full"
       id={id}
       role="region"
       aria-roledescription={isFinnish ? "karuselli" : "carousel"}
       aria-label={label}
     >
       <div
-        className="aboutCardControls cardCarouselControls"
+        className="relative mb-[.3em] flex flex-col items-center justify-center gap-[.35em]"
         role="group"
         aria-label={isFinnish ? "Korttien selaus" : "Card navigation"}
       >
-        <div className="cardCarouselArrowControls">
+        <div className="flex justify-center gap-[.5em]">
           <button
-            className="aboutCardButton cardCarouselButton"
+            className="grid size-[3em] cursor-pointer place-items-center rounded-[10px] border border-(--border-subtle) bg-surface text-primary transition-[background-color,box-shadow,opacity,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--primary) disabled:cursor-default disabled:opacity-35 motion-reduce:transition-none [@media(min-width:801px)_and_(hover:hover)_and_(pointer:fine)]:enabled:hover:border-primary/50 [@media(min-width:801px)_and_(hover:hover)_and_(pointer:fine)]:enabled:hover:bg-primary/8"
             type="button"
             aria-label={isFinnish ? "Edellinen kortti" : "Previous card"}
             aria-controls={trackId}
@@ -107,12 +107,12 @@ export function CardCarousel({ id, label, cards }: CardCarouselProps) {
             disabled={activeIndex === 0}
             onClick={() => moveToCard(activeIndex - 1)}
           >
-            <span className="material-symbols-outlined" aria-hidden="true">
+            <span className="material-symbols-outlined font-normal leading-none font-['Material_Symbols_Outlined'] text-[1.8em] font-features-['liga'] [-webkit-font-feature-settings:'liga']" aria-hidden="true">
               chevron_backward
             </span>
           </button>
           <button
-            className="aboutCardButton cardCarouselButton"
+            className="grid size-[3em] cursor-pointer place-items-center rounded-[10px] border border-(--border-subtle) bg-surface text-primary transition-[background-color,box-shadow,opacity,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--primary) disabled:cursor-default disabled:opacity-35 motion-reduce:transition-none [@media(min-width:801px)_and_(hover:hover)_and_(pointer:fine)]:enabled:hover:border-primary/50 [@media(min-width:801px)_and_(hover:hover)_and_(pointer:fine)]:enabled:hover:bg-primary/8"
             type="button"
             aria-label={isFinnish ? "Seuraava kortti" : "Next card"}
             aria-controls={trackId}
@@ -120,19 +120,19 @@ export function CardCarousel({ id, label, cards }: CardCarouselProps) {
             disabled={activeIndex === cards.length - 1}
             onClick={() => moveToCard(activeIndex + 1)}
           >
-            <span className="material-symbols-outlined" aria-hidden="true">
+            <span className="material-symbols-outlined font-normal leading-none font-['Material_Symbols_Outlined'] text-[1.8em] font-features-['liga'] [-webkit-font-feature-settings:'liga']" aria-hidden="true">
               chevron_forward
             </span>
           </button>
         </div>
         <div
-          className="cardCarouselIndicators"
+          className="flex items-center justify-center gap-2"
           role="group"
           aria-label={isFinnish ? "Valitse kortti" : "Choose a card"}
         >
           {cards.map((_, index) => (
             <button
-              className={`cardCarouselIndicator${index === activeIndex ? " active" : ""}`}
+              className="grid h-6 w-7 cursor-pointer place-items-center border-0 bg-transparent p-0 before:block before:h-[.45rem] before:w-full before:rounded-full before:bg-[color-mix(in_srgb,var(--text-muted)_35%,transparent)] before:transition-[background-color,box-shadow] before:duration-200 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary) aria-current:before:bg-(--primary) aria-current:before:shadow-[0_0_10px_rgba(255,215,0,.35)] motion-reduce:before:transition-none"
               key={index}
               type="button"
               aria-label={
@@ -146,12 +146,12 @@ export function CardCarousel({ id, label, cards }: CardCarouselProps) {
             />
           ))}
         </div>
-        <span className="cardCarouselStatus" aria-live="polite">
+        <span className="sr-only" aria-live="polite">
           {activeIndex + 1} / {cards.length}
         </span>
       </div>
       <div
-        className="aboutCardViewport cardCarouselViewport"
+        className="w-full touch-pan-y overflow-hidden rounded-[18px] border border-(--border-subtle) bg-surface shadow-[0_18px_42px_-20px_rgba(0,0,0,.72),0_0_24px_rgba(255,215,0,.025)] transition-[height] duration-450 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-(--primary) motion-reduce:transition-none"
         tabIndex={0}
         aria-label={
           isFinnish
@@ -165,7 +165,7 @@ export function CardCarousel({ id, label, cards }: CardCarouselProps) {
         onPointerCancel={handlePointerCancel}
       >
         <div
-          className="aboutCardTrack cardCarouselTrack"
+          className="flex items-start transition-transform duration-450 ease-in-out will-change-transform motion-reduce:transition-none"
           id={trackId}
           style={{
             width: `${cards.length * 100}%`,
@@ -174,7 +174,7 @@ export function CardCarousel({ id, label, cards }: CardCarouselProps) {
         >
           {cards.map((card, index) => (
             <article
-              className="sectionContainer aboutCard cardCarouselCard"
+              className="sectionContainer m-0 flex-[0_0_100%] border-transparent! py-[1.3em] shadow-none! [&>p:last-child]:mb-0"
               key={index}
               ref={index === activeIndex ? activeCardRef : undefined}
               aria-roledescription="slide"

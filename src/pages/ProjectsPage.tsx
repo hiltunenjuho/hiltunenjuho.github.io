@@ -42,31 +42,35 @@ function ProjectCard({
   const { locale } = useSitePreferences();
   const isFinnish = locale === "fi";
   return (
-    <article className="projectItem">
+    <article className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-(--border-subtle) bg-surface text-[1rem] shadow-[0_16px_36px_rgba(0,0,0,.24)] transition-[border-color,transform,box-shadow] duration-200 min-[801px]:hover:-translate-y-0.5 min-[801px]:hover:border-[rgba(255,215,0,.28)] min-[801px]:hover:shadow-[0_20px_42px_rgba(0,0,0,.32)]">
       <a
-        className="projectCardLink"
+        className="absolute inset-0 z-1 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={isFinnish ? `Avaa ${title}` : `Open ${title}`}
       />
       {preview}
-      <div className="projectCopy">
-        <h2 className="projectTitle">{title}</h2>
-        <p className="projectEyebrow">{eyebrow}</p>
-        <p>{description}</p>
-        <div className="projectTechGroups">
+      <div className="flex flex-1 flex-col px-[1.15rem] pt-[1.1rem] pb-5">
+        <h2 className="m-0 mb-[.45rem] text-[1.15rem] leading-[1.2] text-text-primary font-serif text-balance">
+          {title}
+        </h2>
+        <p className="m-0 text-[.68rem] tracking-[.12em] text-primary font-code">{eyebrow}</p>
+        <p className="mt-[.55rem] mb-4 min-h-[3.2em] text-[.95rem] leading-normal text-text-muted">
+          {description}
+        </p>
+        <div className="relative z-2 mb-4 grid gap-[.65rem]">
           {(Object.keys(technologyCategoryLabels) as TechnologyCategory[])
             .filter((category) => technologies[category].length > 0)
             .map((category) => (
-              <div className="projectTechGroup" key={category}>
-                <h3>
+              <div key={category}>
+                <h3 className="m-0 mb-[.35rem] text-[.68rem] font-semibold tracking-[.08em] text-text-muted uppercase font-code">
                   {isFinnish
                     ? technologyCategoryLabels[category].fi
                     : technologyCategoryLabels[category].en}
                 </h3>
                 <ul
-                  className="projectTechBadges"
+                  className="m-0 flex list-none flex-wrap gap-1.5 p-0"
                   aria-label={
                     isFinnish
                       ? `${technologyCategoryLabels[category].fi}-teknologiat`
@@ -82,10 +86,16 @@ function ProjectCard({
               </div>
             ))}
         </div>
-        <div className="projectLinks">
+        <div className="relative z-2 mt-auto flex flex-wrap gap-[.6rem]">
           {links.map(({ label, href, icon }) => (
-            <a href={href} key={label} target="_blank" rel="noopener noreferrer">
-              <span className="material-symbols-outlined" aria-hidden="true">
+            <a
+              className="inline-flex items-center gap-[.35rem] rounded-lg border border-[rgba(255,215,0,.28)] bg-[rgba(255,215,0,.055)] px-[.65rem] py-2 text-[.78rem] leading-[1.2] text-primary no-underline transition-[background-color,border-color,transform] duration-180 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary min-[801px]:hover:-translate-y-px min-[801px]:hover:border-[rgba(255,215,0,.55)] min-[801px]:hover:bg-[rgba(255,215,0,.11)]"
+              href={href}
+              key={label}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="material-symbols-outlined text-[1.15em]" aria-hidden="true">
                 {icon}
               </span>
               {label}
@@ -103,8 +113,10 @@ export function ProjectsPage() {
   const projectSlides = isFinnish
     ? [
       <>
-        <p className="aboutCardEyebrow">01 / PROJEKTEJA</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary text-shadow-none">
+          01 / PROJEKTEJA
+        </p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           Täältä löydät <span className="yellowText pulsingText">live demot</span>
         </h2>
         <p>
@@ -116,8 +128,10 @@ export function ProjectsPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">02 / LISÄÄ ON TULOSSA</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary text-shadow-none">
+          02 / LISÄÄ ON TULOSSA
+        </p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           Lisää projekteja <span className="yellowText pulsingText">tulossa pian!</span>
         </h2>
         <p>
@@ -132,8 +146,10 @@ export function ProjectsPage() {
     ]
     : [
       <>
-        <p className="aboutCardEyebrow">01 / PROJECTS</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary text-shadow-none">
+          01 / PROJECTS
+        </p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           The corner of <span className="yellowText pulsingText">live demos</span>
         </h2>
         <p>
@@ -145,8 +161,10 @@ export function ProjectsPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">02 / MORE ON THE WAY</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary text-shadow-none">
+          02 / MORE ON THE WAY
+        </p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           More projects <span className="yellowText pulsingText">coming soon!</span>
         </h2>
         <p>
@@ -169,7 +187,10 @@ export function ProjectsPage() {
         label={isFinnish ? "Projektien esittelykortit" : "Project intro cards"}
         cards={projectSlides}
       />
-      <section className="projectShowcase" aria-label={isFinnish ? "Projektit ja demot" : "Projects and demos"}>
+      <section
+        className="mt-8 grid w-[calc(100vw-2rem)] grid-cols-1 gap-4 min-[801px]:mt-12 min-[801px]:w-[min(1100px,calc(100vw-3rem))] min-[801px]:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] min-[801px]:gap-5"
+        aria-label={isFinnish ? "Projektit ja demot" : "Projects and demos"}
+      >
         <ProjectCard
           title="Shifty"
           eyebrow="FULL-STACK SHIFT PLANNING DEMO"
@@ -185,8 +206,12 @@ export function ProjectsPage() {
           }}
           href="https://shifty-demo.onrender.com/"
           preview={
-            <div className="projectPreview" aria-hidden="true">
-              <img src="/assets/images/shifty-demo.png" alt="" />
+            <div className="relative isolate flex aspect-16/10 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+              <img
+                className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
+                src="/assets/images/shifty-demo.png"
+                alt=""
+              />
             </div>
           }
           links={[
@@ -217,8 +242,12 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/knowdium/"
           preview={
-            <div className="projectPreview" aria-hidden="true">
-              <img src="/assets/images/knowdium-home.png" alt="" />
+            <div className="relative isolate flex aspect-16/10 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+              <img
+                className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
+                src="/assets/images/knowdium-home.png"
+                alt=""
+              />
             </div>
           }
           links={[
@@ -249,18 +278,18 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/nearest-pharmacy-web/"
           preview={
-            <div className="projectPreview projectPreviewSplit" aria-hidden="true">
+            <div className="relative isolate flex aspect-16/10 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)] after:absolute after:inset-0 after:z-1 after:bg-white/78 after:content-[''] after:[clip-path:polygon(51.8%_0,52.2%_0,36.2%_100%,35.8%_100%)] after:filter-[drop-shadow(0_0_6px_rgba(0,0,0,.7))]" aria-hidden="true">
               <img
-                className="projectPreviewDark"
+                className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 [clip-path:inset(0)] min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/pharmacy-finder-dark.png"
                 alt=""
               />
               <img
-                className="projectPreviewLight"
+                className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 [clip-path:polygon(52%_0,100%_0,100%_100%,36%_100%)] min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/pharmacy-finder-light.png"
                 alt=""
               />
-              <span className="projectPreviewTitle projectPreviewTitlePharmacy">
+              <span className="z-2 m-4 mt-0 text-[clamp(1.4rem,2.1vw,2rem)] leading-[1.1] font-bold tracking-tight text-white font-clarity [text-shadow:0_2px_18px_rgba(0,0,0,.9)]">
                 Pharmacy Finder
               </span>
             </div>
@@ -298,8 +327,12 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/monitor-cc-tool/"
           preview={
-            <div className="projectPreview" aria-hidden="true">
-              <img src="/assets/images/monitor-cc-tool.png" alt="" />
+            <div className="relative isolate flex aspect-16/10 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+              <img
+                className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
+                src="/assets/images/monitor-cc-tool.png"
+                alt=""
+              />
             </div>
           }
           links={[
@@ -330,9 +363,15 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/"
           preview={
-            <div className="projectPreview" aria-hidden="true">
-              <img src="/assets/images/portfolio-preview.png" alt="" />
-              <span className="projectPreviewTitle">Juho Hiltunen</span>
+            <div className="relative isolate flex aspect-16/10 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+              <img
+                className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
+                src="/assets/images/portfolio-preview.png"
+                alt=""
+              />
+              <span className="m-4 mt-0 text-[clamp(1.4rem,2.1vw,2rem)] leading-[1.1] font-semibold text-white font-serif [text-shadow:0_2px_18px_rgba(0,0,0,.9)]">
+                Juho Hiltunen
+              </span>
             </div>
           }
           links={[

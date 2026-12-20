@@ -61,8 +61,8 @@ export function AboutPage() {
   const aboutCards = isFinnish
     ? [
       <>
-        <p className="aboutCardEyebrow">01 / FULL STACK</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">01 / FULL STACK</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           Käyttöliittymästä <span className="yellowText pulsingText">taustapalveluihin</span>
         </h2>
         <p>
@@ -74,8 +74,8 @@ export function AboutPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">02 / LIIKETOIMINTAYMMÄRRYS</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">02 / LIIKETOIMINTAYMMÄRRYS</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           Tekniikka alkaa <span className="yellowText pulsingText">oikeasta tarpeesta</span>
         </h2>
         <p>
@@ -87,8 +87,8 @@ export function AboutPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">03 / MYYNTI JA VIESTINTÄ</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">03 / MYYNTI JA VIESTINTÄ</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           Osaan kuunnella — ja <span className="yellowText pulsingText">kertoa hyödyt.</span>
         </h2>
         <p>
@@ -100,8 +100,8 @@ export function AboutPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">04 / INTEGRAATIOT JA AI</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">04 / INTEGRAATIOT JA AI</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           Yhdistän järjestelmät ja <span className="yellowText pulsingText">sujuvoitan työtä.</span>
         </h2>
         <p>
@@ -115,8 +115,8 @@ export function AboutPage() {
     ]
     : [
       <>
-        <p className="aboutCardEyebrow">01 / FULL STACK</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">01 / FULL STACK</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           From the interface to the <span className="yellowText pulsingText">backend</span>
         </h2>
         <p>
@@ -128,8 +128,8 @@ export function AboutPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">02 / BUSINESS UNDERSTANDING</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">02 / BUSINESS UNDERSTANDING</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           Good software starts with <span className="yellowText pulsingText">a real need</span>
         </h2>
         <p>
@@ -141,8 +141,8 @@ export function AboutPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">03 / SALES & COMMUNICATION</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">03 / SALES & COMMUNICATION</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           I listen first — then <span className="yellowText pulsingText">make the value clear.</span>
         </h2>
         <p>
@@ -155,8 +155,8 @@ export function AboutPage() {
         </p>
       </>,
       <>
-        <p className="aboutCardEyebrow">04 / INTEGRATIONS & AI</p>
-        <h2 className="aboutCardTitle">
+        <p className="m-0 mb-[1.4em] text-[.75em] font-bold tracking-[.12em] text-primary">04 / INTEGRATIONS & AI</p>
+        <h2 className="m-0 mb-[.8em] text-[clamp(1.3em,3.6vw,1.7em)] leading-[1.2] font-bold text-text-primary font-serif text-balance">
           I connect systems and <span className="yellowText pulsingText">make work flow.</span>
         </h2>
         <p>
@@ -172,11 +172,15 @@ export function AboutPage() {
   return (
     <>
       <h1 className="sectionTitle" id="aboutPageTitle" tabIndex={-1}>
-        {isFinnish ? "Minusta" : "About me"}
+        {isFinnish ? "Profiili" : "Profile"}
       </h1>
-      <section className="aboutIntro" aria-label={isFinnish ? "Esittely" : "Introduction"}>
-        <div className="aboutIntroPortraitFrame">
+      <section
+        className="mt-8 box-border flex w-[min(100%,48rem)] max-w-full items-center gap-[clamp(1.25rem,3vw,2rem)] rounded-[18px] border border-(--border-subtle) bg-surface p-5 max-[520px]:w-(--contentWidth) max-[520px]:max-w-full max-[520px]:flex-col max-[520px]:text-center"
+        aria-label={isFinnish ? "Esittely" : "Introduction"}
+      >
+        <div className="relative box-border h-[clamp(9rem,22vw,12rem)] w-[clamp(9rem,22vw,12rem)] shrink-0 basis-[clamp(9rem,22vw,12rem)] overflow-hidden rounded-full border-2 border-primary/55 shadow-[0_0_24px_rgba(255,215,0,.12)] max-[520px]:h-36 max-[520px]:w-36 max-[520px]:basis-36">
           <img
+            className="absolute inset-0 size-full object-cover object-[center_32%]"
             src="/assets/images/profilephoto-fullsize-png.png"
             alt="Juho M. Hiltunen"
             width="320"
@@ -185,10 +189,10 @@ export function AboutPage() {
             decoding="async"
           />
         </div>
-        <div className="aboutIntroCopy">
-          <h2 className="aboutIntroName">Juho Hiltunen</h2>
-          <p className="aboutIntroEyebrow">SOFTWARE DEVELOPER</p>
-          <blockquote className="aboutIntroQuote">
+        <div className="min-w-0">
+          <h2 className="mb-[.45rem] mt-0 text-text-primary font-serif text-[clamp(1.65rem,3vw,2.2rem)] font-bold leading-[1.1]">Juho Hiltunen</h2>
+          <p className="m-0 text-[.65em] font-medium tracking-[.12em] text-primary">FULL-STACK ENGINEER</p>
+          <blockquote className="mb-0 ml-0 mr-0 mt-4 border-l-2 border-primary/45 pl-4 text-left text-[.86em] leading-[1.55] text-text-muted italic [&>footer]:mt-[.8em] [&>footer]:text-right [&>footer]:text-[.8em] [&>footer]:font-normal [&>footer]:text-primary [&>footer]:font-code [&>p]:mb-[.7em] [&>p:last-of-type]:mb-0">
             {isFinnish ? (
               <>
                 <p>
@@ -222,7 +226,7 @@ export function AboutPage() {
                 <p>Welcome to my portfolio!</p>
               </>
             )}
-            <footer>— J.H.</footer>
+            <footer>— J. H.</footer>
           </blockquote>
         </div>
       </section>
@@ -231,22 +235,22 @@ export function AboutPage() {
         label={isFinnish ? "Minusta kertovat kortit" : "About me cards"}
         cards={aboutCards}
       />
-      <section className="techStackSection sectionContainer" aria-labelledby="techStackTitle">
-        <h2 className="techStackTitle" id="techStackTitle">Tech Stack</h2>
-        <p className="techStackDescription">
+      <section className="sectionContainer mt-8 py-[1.2em] text-[clamp(.9rem,1.3vw,1.05rem)]" aria-labelledby="techStackTitle">
+        <h2 className="mb-[.45rem] text-[1.5em] leading-[1.2] text-text-primary" id="techStackTitle">Tech Stack</h2>
+        <p className="mb-4 mt-0 text-[.95em] leading-normal text-text-muted">
           {isFinnish
             ? "Käytännön työkaluni web-kehitykseen, integraatioihin, automaatioon ja AI-ratkaisuihin."
             : "My hands-on toolkit for web development, integrations, automation, and applied AI."}
         </p>
-        <h3 className="techStackSubtitle">
+        <h3 className="mb-4 mt-0 text-[1em] font-semibold text-text-primary">
           {isFinnish ? "Nykyinen stack" : "Current stack"}
         </h3>
-        <div className="techStackGroups">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-x-6 gap-y-[1.2rem]">
           {(Object.keys(techStackCategoryLabels) as TechStackCategory[]).map((category) => (
-            <section className="techStackGroup" key={category}>
+            <section className="[&>h4]:mb-[.55rem] [&>h4]:mt-0 [&>h4]:text-[.72rem] [&>h4]:font-semibold [&>h4]:tracking-[.08em] [&>h4]:text-text-muted [&>h4]:uppercase [&>h4]:font-code [&>h4]:font-[650]" key={category}>
               <h4>{isFinnish ? techStackCategoryLabels[category].fi : techStackCategoryLabels[category].en}</h4>
               <ul
-                className="techBadgeList"
+                className="m-0 flex list-none flex-wrap gap-2 p-0"
                 aria-label={
                   isFinnish
                     ? `${techStackCategoryLabels[category].fi}-teknologiat`
@@ -264,11 +268,11 @@ export function AboutPage() {
         </div>
       </section>
       <a
-        className="aboutCvDownload"
+        className="my-[3em] inline-flex min-h-[2.75em] items-center justify-center gap-[.55em] rounded-full border border-(--primary) bg-(--primary) px-[1.15em] py-[.35em] font-bold text-[#211c0d] no-underline transition-shadow duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--primary) motion-reduce:transition-none [@media(min-width:801px)_and_(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_0_18px_rgba(255,215,0,.35)]"
         href="/assets/cv-juho-hiltunen.pdf"
         download="Juho-Hiltunen-CV.pdf"
       >
-        <span className="material-symbols-outlined" aria-hidden="true">
+        <span className="material-symbols-outlined font-['Material_Symbols_Outlined'] text-[1.2em] font-features-['liga'] [-webkit-font-feature-settings:'liga']" aria-hidden="true">
           download
         </span>
         {isFinnish ? "Lataa CV" : "Download CV"}

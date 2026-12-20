@@ -14,6 +14,9 @@ const updatedDate = {
   en: "Last updated 28 November 2026",
 } as const;
 
+const dialogClassName =
+  "fixed inset-0 m-auto box-border w-[min(760px,calc(100%-2rem))] max-w-none max-h-[min(82dvh,58rem)] overflow-y-auto rounded-[18px] border border-primary/45 bg-surface p-[clamp(1.25rem,4vw,2rem)] font-clarity text-[.95rem] leading-[1.6] text-text-primary opacity-0 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-[opacity,transform,display,overlay] duration-380 ease-[cubic-bezier(.22,.61,.36,1)] translate-y-3 scale-[.985] open:translate-y-0 open:scale-100 open:opacity-100 motion-reduce:transition-none [scrollbar-gutter:stable]";
+
 export function SiteDialogs({
   dialogStack,
   onCloseTop,
@@ -68,26 +71,36 @@ export function SiteDialogs({
   return (
     <>
       <dialog
-        className="siteDialog generalInfoDialog"
+        className={dialogClassName}
+        data-site-dialog
         ref={generalDialogRef}
         aria-labelledby="generalInfoTitle"
         onCancel={handleCancel}
         onClick={handleBackdropClick}
       >
-        <div className="siteDialogHeader">
-          <h2 id="generalInfoTitle">{isFinnish ? "Tietoa sivustosta" : "About this website"}</h2>
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <h2
+            className="m-0 font-serif text-[clamp(1.4rem,4vw,2rem)] leading-[1.2] text-text-primary"
+            id="generalInfoTitle"
+          >
+            {isFinnish ? "Tietoa sivustosta" : "About this website"}
+          </h2>
           <button
-            className="siteDialogClose"
+            className="box-border grid h-10 w-10 flex-none cursor-pointer place-items-center rounded-full border border-(--border-subtle) bg-surface-raised p-0 text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
             type="button"
             aria-label={isFinnish ? "Sulje" : "Close"}
             onClick={onCloseTop}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+            <svg
+              className="block h-4 w-4 fill-none stroke-current stroke-2 [stroke-linecap:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
         </div>
-        <div className="siteDialogContent">
+        <div className="grid gap-[1.1rem] [&_section]:grid [&_section]:gap-[.35rem] [&_h3]:m-0 [&_h3]:text-base [&_h3]:text-primary [&_p]:m-0 [&_p]:text-text-muted [&_a]:text-primary [&_a]:underline-offset-[.2em] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-primary">
           <section>
             <h3>{isFinnish ? "Kuka Juho Hiltunen on?" : "Who is Juho Hiltunen?"}</h3>
             <p>
@@ -128,7 +141,7 @@ export function SiteDialogs({
                 : "Limited usage statistics are collected with Umami."}
             </p>
             <button
-              className="siteDialogTextButton"
+              className="justify-self-start cursor-pointer border-0 bg-transparent p-0 text-left font-inherit text-primary underline underline-offset-[.2em] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
               type="button"
               aria-haspopup="dialog"
               onClick={onOpenAnalytics}
@@ -140,29 +153,37 @@ export function SiteDialogs({
       </dialog>
 
       <dialog
-        className="siteDialog analyticsInfoDialog"
+        className={dialogClassName}
+        data-site-dialog
         ref={analyticsDialogRef}
         aria-labelledby="analyticsInfoTitle"
         onCancel={handleCancel}
         onClick={handleBackdropClick}
       >
-        <div className="siteDialogHeader">
-          <h2 id="analyticsInfoTitle">
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <h2
+            className="m-0 font-serif text-[clamp(1.4rem,4vw,2rem)] leading-[1.2] text-text-primary"
+            id="analyticsInfoTitle"
+          >
             {isFinnish ? "Analytiikka ja tietosuoja" : "Analytics & privacy"}
           </h2>
           <button
-            className="siteDialogClose"
+            className="box-border grid h-10 w-10 flex-none cursor-pointer place-items-center rounded-full border border-(--border-subtle) bg-surface-raised p-0 text-text-primary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
             type="button"
             aria-label={isFinnish ? "Sulje" : "Close"}
             onClick={onCloseTop}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
+            <svg
+              className="block h-4 w-4 fill-none stroke-current stroke-2 [stroke-linecap:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
         </div>
-        <div className="siteDialogContent">
-          <p className="siteDialogUpdated">{updatedDate[locale]}</p>
+        <div className="grid gap-[1.1rem] [&_section]:grid [&_section]:gap-[.35rem] [&_h3]:m-0 [&_h3]:text-base [&_h3]:text-primary [&_p]:m-0 [&_p]:text-text-muted [&_a]:text-primary [&_a]:underline-offset-[.2em] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-primary">
+          <p className="text-[.82rem]">{updatedDate[locale]}</p>
           <p>
             {isFinnish
               ? "Tämän sivuston kävijätilastojen mittaamiseen käytetään Umami Cloud -palvelua. Tarkoituksena on ymmärtää sivuston käyttöä ja parantaa sitä. Käsittelyn oikeusperusteena on rekisterinpitäjän oikeutettu etu sivuston käytön mittaamiseen."
@@ -196,7 +217,7 @@ export function SiteDialogs({
             </a>
             .
           </p>
-          <nav className="siteDialogReferences" aria-label={isFinnish ? "Lisätietoja" : "Further information"}>
+          <nav className="flex flex-wrap gap-x-4 gap-y-2" aria-label={isFinnish ? "Lisätietoja" : "Further information"}>
             <a href="https://docs.umami.is/docs/metric-definitions" target="_blank" rel="noopener noreferrer">
               {isFinnish ? "Umamin mittarit ja käsittely" : "Umami metrics and processing"}
             </a>
@@ -212,7 +233,7 @@ export function SiteDialogs({
           </nav>
           {dialogStack.includes("general") && (
             <button
-              className="siteDialogTextButton"
+              className="justify-self-start cursor-pointer border-0 bg-transparent p-0 text-left font-inherit text-primary underline underline-offset-[.2em] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
               type="button"
               onClick={onCloseTop}
             >

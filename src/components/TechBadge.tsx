@@ -430,7 +430,7 @@ export function TechBadge({ technology, compact = false }: TechBadgeProps) {
       <button
         ref={triggerRef}
         type="button"
-        className={`techBadge${compact ? " techBadgeCompact" : ""}`}
+        className={`inline-flex cursor-pointer items-center whitespace-nowrap rounded-full border bg-(--tech-background) px-[.7em] py-[.38em] text-left font-clarity text-[.82em] leading-[1.2] font-[650] text-(--tech-foreground) transition-[border-color,box-shadow,transform] duration-150 ease-linear border-[color-mix(in_srgb,var(--tech-color)_65%,white_35%)] [-webkit-tap-highlight-color:transparent] hover:-translate-y-px hover:border-[color-mix(in_srgb,var(--tech-color)_45%,white_55%)] hover:shadow-[0_0_0_2px_color-mix(in_srgb,var(--tech-color)_22%,transparent)] aria-expanded:-translate-y-px aria-expanded:border-[color-mix(in_srgb,var(--tech-color)_45%,white_55%)] aria-expanded:shadow-[0_0_0_2px_color-mix(in_srgb,var(--tech-color)_22%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary active:translate-y-0 motion-reduce:duration-[.01ms] ${compact ? "px-[.55em] py-[.3em] text-[.72em]" : ""}`}
         style={style}
         aria-label={locale === "fi" ? `${technology} — lisätietoa` : `${technology} — more information`}
         aria-haspopup="dialog"
@@ -458,9 +458,9 @@ export function TechBadge({ technology, compact = false }: TechBadgeProps) {
           <div
             ref={setTooltipElement}
             id={tooltipId}
-            className={`techTooltip${closing ? " techTooltipClosing" : ""}${pinned ? " techTooltipPinned" : ""
-              }`}
+            className={`pointer-events-auto fixed z-10000 box-border w-72 max-w-[calc(100vw-24px)] rounded-xl border border-(--border-subtle) bg-surface py-[.85rem] pr-[2.3rem] pl-[.95rem] text-text-primary shadow-[0_12px_32px_rgba(0,0,0,.38)] animate-[techTooltipEnter_.16s_ease-out_both] motion-reduce:duration-[.01ms] ${closing ? "pointer-events-none animate-[techTooltipExit_.16s_ease-in_both]" : ""}`}
             style={tooltipStyle}
+            data-tech-tooltip
             data-placement={position.placement}
             role={pinned ? "dialog" : "tooltip"}
             aria-labelledby={`${tooltipId}-title`}
@@ -471,15 +471,20 @@ export function TechBadge({ technology, compact = false }: TechBadgeProps) {
             {pinned && (
               <button
                 type="button"
-                className="techTooltipClose"
+                className="absolute top-[.35rem] right-[.35rem] grid h-[1.65rem] w-[1.65rem] cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-[1.2rem] leading-none text-text-muted hover:bg-white/8 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 aria-label={locale === "fi" ? `Sulje ${technology}-selite` : `Close ${technology} explanation`}
                 onClick={() => close(id)}
               >
                 <span aria-hidden="true">×</span>
               </button>
             )}
-            <h4 id={`${tooltipId}-title`}>{technology}</h4>
-            <p>{description}</p>
+            <h4
+              className="mb-[.35rem] mt-0 text-[.9rem] leading-[1.3] text-text-primary"
+              id={`${tooltipId}-title`}
+            >
+              {technology}
+            </h4>
+            <p className="m-0 text-[.82rem] leading-[1.45] text-text-muted">{description}</p>
           </div>,
           document.body,
         )}
