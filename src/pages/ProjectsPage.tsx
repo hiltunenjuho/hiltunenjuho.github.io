@@ -53,7 +53,7 @@ function ProjectCard({
         tabIndex={isDuplicate ? -1 : undefined}
         aria-label={isFinnish ? `Avaa ${title}` : `Open ${title}`}
       />
-      <div className="flex h-6 items-center gap-1.5 border-b border-white/8 bg-[#121212] px-3" aria-hidden="true">
+      <div className="flex h-4 sm:h-6 items-center gap-1 sm:gap-1.5 border-b border-white/8 bg-[#121212] px-3" aria-hidden="true">
         <span className="size-2 rounded-full bg-white/15" />
         <span className="size-2 rounded-full bg-white/15" />
         <span className="size-2 rounded-full bg-white/15" />
@@ -75,13 +75,13 @@ function ProjectCard({
             .filter((category) => technologies[category].length > 0)
             .map((category) => (
               <div key={category}>
-                <h3 className="m-0 mb-[.35rem] text-[.68rem] font-semibold tracking-[.08em] text-text-muted uppercase font-code">
+                <h3 className="m-0 mb-[.2rem] text-[.58rem] sm:mb-[.35rem] sm:text-[.68rem] font-semibold tracking-[.08em] text-text-muted uppercase font-code">
                   {isFinnish
                     ? technologyCategoryLabels[category].fi
                     : technologyCategoryLabels[category].en}
                 </h3>
                 <ul
-                  className="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                  className="m-0 flex list-none flex-wrap gap-x-1 gap-y-0.5 p-0 leading-none sm:gap-1.5 sm:leading-normal"
                   aria-label={
                     isFinnish
                       ? `${technologyCategoryLabels[category].fi}-teknologiat`
@@ -97,22 +97,69 @@ function ProjectCard({
               </div>
             ))}
         </div>
-        <div className="relative z-2 mt-auto flex flex-wrap gap-[.6rem]">
-          {links.map(({ label, href, icon }, index) => (
-            <a
-              className={`inline-flex items-center gap-[.35rem] rounded-lg border px-2.5 py-1.5 text-xs leading-[1.2] font-bold no-underline transition-[background-color,border-color,color,transform] duration-180 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary sm:px-3 sm:py-2 sm:text-[.78rem] min-[801px]:hover:-translate-y-px ${index === 0 ? "border-primary bg-primary text-[#211C0D] hover:bg-[#ffe34d]" : "border-white/12 bg-white/5 text-text-primary hover:border-primary/40 hover:text-primary"}`}
-              href={href}
-              key={label}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={isDuplicate ? -1 : undefined}
-            >
-              <span className="material-symbols-outlined text-[1.15em]" aria-hidden="true">
-                {icon}
-              </span>
-              {label}
-            </a>
-          ))}
+        <div className="relative z-2 mt-auto flex flex-nowrap items-center gap-1.5 whitespace-nowrap sm:gap-[.6rem]">
+          {links.length === 3 ? (
+            <>
+              <a
+                className="inline-flex items-center gap-[.35rem] rounded-lg border border-primary bg-primary px-2 py-1.5 text-[11px] leading-[1.2] font-bold text-[#211C0D] no-underline transition-[background-color,border-color,color,transform] duration-180 hover:bg-[#ffe34d] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary sm:px-3 sm:py-2 sm:text-[.78rem] min-[801px]:hover:-translate-y-px"
+                href={links[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={isDuplicate ? -1 : undefined}
+              >
+                <span className="material-symbols-outlined text-[1.15em]" aria-hidden="true">
+                  {links[0].icon}
+                </span>
+                {links[0].label}
+              </a>
+              <div
+                className="inline-flex overflow-hidden rounded-lg border border-white/12 bg-white/5 text-xs leading-[1.2] font-bold transition-[border-color,transform] duration-180 hover:border-primary/40 sm:text-[.78rem] min-[801px]:hover:-translate-y-px"
+                role="group"
+                aria-label="GitHub repositories"
+              >
+                <a
+                  className="inline-flex items-center gap-0.5 px-1.5 py-1.5 text-[11px] sm:gap-[.3rem] text-text-primary no-underline transition-colors duration-180 hover:bg-white/6 hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:px-2.5 sm:py-2"
+                  href={links[1].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isDuplicate ? -1 : undefined}
+                  aria-label="GitHub Web repository"
+                >
+                  <span className="material-symbols-outlined text-[1.15em]" aria-hidden="true">
+                    code
+                  </span>
+                  <span>Web</span>
+                </a>
+                <span className="w-px self-stretch bg-white/12" aria-hidden="true" />
+                <a
+                  className="inline-flex items-center px-1.5 py-1.5 text-[11px] text-text-primary no-underline transition-colors duration-180 hover:bg-white/6 hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:px-2.5 sm:py-2"
+                  href={links[2].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isDuplicate ? -1 : undefined}
+                  aria-label="GitHub iOS repository"
+                >
+                  <span>iOS</span>
+                </a>
+              </div>
+            </>
+          ) : (
+            links.map(({ label, href, icon }, index) => (
+              <a
+                className={`inline-flex items-center gap-[.35rem] rounded-lg border px-2 py-1.5 text-[11px] leading-[1.2] font-bold no-underline transition-[background-color,border-color,color,transform] duration-180 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary sm:px-3 sm:py-2 sm:text-[.78rem] min-[801px]:hover:-translate-y-px ${index === 0 ? "border-primary bg-primary text-[#211C0D] hover:bg-[#ffe34d]" : "border-white/12 bg-white/5 text-text-primary hover:border-primary/40 hover:text-primary"}`}
+                href={href}
+                key={label}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={isDuplicate ? -1 : undefined}
+              >
+                <span className="material-symbols-outlined text-[1.15em]" aria-hidden="true">
+                  {icon}
+                </span>
+                {label}
+              </a>
+            ))
+          )}
         </div>
       </div>
     </article>
@@ -126,6 +173,7 @@ interface ProjectCarouselProps {
 
 function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const scrollPosRef = useRef(0);
   const velocityRef = useRef(0);
   const hoveredRef = useRef(false);
@@ -136,22 +184,20 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
   const dragRef = useRef({ pointerId: -1, startX: 0, startScrollLeft: 0, moved: false });
   const cards = Children.toArray(children);
 
-  const getHalfWidth = () => (viewportRef.current?.scrollWidth ?? 0) / 2;
-
+  const getSetWidth = () => (trackRef.current?.scrollWidth ?? 0) / 3;
   const syncScrollPosition = () => {
-    const viewport = viewportRef.current;
-    if (!viewport) {
-      return;
-    }
-
-    const halfWidth = getHalfWidth();
-    if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) {
-      viewport.scrollLeft -= halfWidth;
-    }
-    scrollPosRef.current = viewport.scrollLeft;
+    const v = viewportRef.current, w = getSetWidth();
+    if (!v || w <= 0) return;
+    if (v.scrollLeft < w * 0.5) { v.scrollLeft += w; if (dragRef.current.pointerId !== -1) dragRef.current.startScrollLeft += w; }
+    else if (v.scrollLeft >= w * 1.5) { v.scrollLeft -= w; if (dragRef.current.pointerId !== -1) dragRef.current.startScrollLeft -= w; }
   };
-
   const beginManualInteraction = () => {
+    const viewport = viewportRef.current;
+    if (viewport && scrollPosRef.current > 0) {
+      viewport.scrollLeft += scrollPosRef.current;
+      scrollPosRef.current = 0;
+      if (trackRef.current) trackRef.current.style.transform = "";
+    }
     syncScrollPosition();
     velocityRef.current = 0;
     manuallyPausedRef.current = true;
@@ -170,7 +216,8 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
       return;
     }
 
-    scrollPosRef.current = viewport.scrollLeft;
+    
+    const w0 = getSetWidth(); if (w0 > 0 && viewport.scrollLeft < w0 * 0.5) viewport.scrollLeft = w0;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animationFrame = 0;
     let previousTime = 0;
@@ -188,50 +235,32 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
       if (isPaused) {
         velocityRef.current = 0;
       } else {
-        velocityRef.current += (0.7 - velocityRef.current) * 0.022;
+        velocityRef.current += (1.5 - velocityRef.current) * 0.05;
       }
 
       if (Math.abs(velocityRef.current) > 0.001) {
         scrollPosRef.current += velocityRef.current * frameScale;
-        const halfWidth = getHalfWidth();
-        if (halfWidth > 0 && scrollPosRef.current >= halfWidth) {
-          scrollPosRef.current -= halfWidth;
-        }
-        isAutoScrollingRef.current = true;
-        viewport.scrollLeft = scrollPosRef.current;
-        isAutoScrollingRef.current = false;
+        const setWidth = getSetWidth();
+        if (setWidth > 0 && scrollPosRef.current >= setWidth) scrollPosRef.current -= setWidth;
+        if (trackRef.current) trackRef.current.style.transform = `translate3d(-${scrollPosRef.current}px, 0, 0)`;
       }
-
       animationFrame = window.requestAnimationFrame(glide);
     };
-
     animationFrame = window.requestAnimationFrame(glide);
     return () => {
       window.cancelAnimationFrame(animationFrame);
-      if (manualPauseTimerRef.current !== null) {
-        window.clearTimeout(manualPauseTimerRef.current);
-      }
+      if (manualPauseTimerRef.current !== null) window.clearTimeout(manualPauseTimerRef.current);
     };
   }, []);
 
   function scrollCarousel(direction: -1 | 1) {
     const viewport = viewportRef.current;
-    if (!viewport) {
-      return;
-    }
-
+    if (!viewport) return;
     beginManualInteraction();
+    syncScrollPosition();
     const firstCard = viewport.querySelector<HTMLElement>("article");
     const distance = (firstCard?.offsetWidth ?? 340) + 28;
-    const halfWidth = getHalfWidth();
-    if (direction < 0 && viewport.scrollLeft <= 1 && halfWidth > 0) {
-      viewport.scrollLeft = halfWidth;
-      scrollPosRef.current = halfWidth;
-    }
-    viewport.scrollBy({
-      left: direction * distance,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+    viewport.scrollBy({ left: direction * distance, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
@@ -348,17 +377,17 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
             }
           }}
         >
-          <div className="flex w-max">
-            {[0, 1].map((setIndex) => (
+          <div ref={trackRef} className="flex w-max will-change-transform">
+            {[0, 1, 2].map((setIndex) => (
               <div
                 className="flex shrink-0 gap-4 pr-4 sm:gap-7 sm:pr-7"
                 key={setIndex}
-                aria-hidden={setIndex === 1 ? true : undefined}
+                aria-hidden={setIndex !== 1 ? true : undefined}
               >
                 {cards.map((card, cardIndex) =>
                   isValidElement<ProjectCardProps>(card)
                     ? cloneElement(card as ReactElement<ProjectCardProps>, {
-                      isDuplicate: setIndex === 1,
+                      isDuplicate: setIndex !== 1,
                       key: cardIndex,
                     })
                     : card,
@@ -458,7 +487,7 @@ export function ProjectsPage() {
           }}
           href="https://shifty-demo.onrender.com/"
           preview={
-            <div className="relative isolate flex aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/shifty-demo.png"
@@ -494,7 +523,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/knowdium/"
           preview={
-            <div className="relative isolate flex aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/knowdium-home.png"
@@ -530,7 +559,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/nearest-pharmacy-web/"
           preview={
-            <div className="relative isolate flex aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)] after:absolute after:inset-0 after:z-1 after:bg-white/78 after:content-[''] after:[clip-path:polygon(51.8%_0,52.2%_0,36.2%_100%,35.8%_100%)] after:filter-[drop-shadow(0_0_6px_rgba(0,0,0,.7))]" aria-hidden="true">
+            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)] after:absolute after:inset-0 after:z-1 after:bg-white/78 after:content-[''] after:[clip-path:polygon(51.8%_0,52.2%_0,36.2%_100%,35.8%_100%)] after:filter-[drop-shadow(0_0_6px_rgba(0,0,0,.7))]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 [clip-path:inset(0)] min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/pharmacy-finder-dark.png"
@@ -579,7 +608,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/monitor-cc-tool/"
           preview={
-            <div className="relative isolate flex aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/monitor-cc-tool.png"
@@ -615,7 +644,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/"
           preview={
-            <div className="relative isolate flex aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/portfolio-preview.png"
