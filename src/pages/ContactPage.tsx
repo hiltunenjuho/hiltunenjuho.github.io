@@ -43,45 +43,45 @@ export function ContactPage() {
             className="grid gap-3"
             aria-label={isFinnish ? "Ota yhteyttä suoraan" : "Contact me directly"}
           >
-          <a
-            className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
-            href="mailto:juho.m.hiltunen@gmail.com"
-          >
-            <span className="material-symbols-outlined text-[1.3em]" aria-hidden="true">
-              mail
-            </span>
-            <span>
-              {isFinnish ? "Sähköposti" : "Email"}
-              <small className="block text-[.75em] text-text-muted">juho.m.hiltunen@gmail.com</small>
-            </span>
-          </a>
-          <a
-            className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
-            href="https://www.linkedin.com/in/hiltunenjuho/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={isFinnish ? "Avaa LinkedIn-profiili uudessa välilehdessä" : "Open LinkedIn profile in a new tab"}
-          >
-            <span className="material-symbols-outlined text-[1.3em]" aria-hidden="true">
-              link
-            </span>
-            <span>
-              LinkedIn <small className="block text-[.75em] text-text-muted">linkedin.com/in/hiltunenjuho</small>
-            </span>
-          </a>
-          <a
-            className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
-            href="https://github.com/hiltunenjuho"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={isFinnish ? "Avaa GitHub-profiili uudessa välilehdessä" : "Open GitHub profile in a new tab"}
-          >
-            <span className="material-symbols-outlined text-[1.3em]" aria-hidden="true">
-              code
-            </span>
-            <span>
-              GitHub <small className="block text-[.75em] text-text-muted">github.com/hiltunenjuho</small>
-            </span>
+            <a
+              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
+              href="mailto:juho.m.hiltunen@gmail.com"
+            >
+              <span className="material-symbols-outlined text-[1.3em]" aria-hidden="true">
+                mail
+              </span>
+              <span>
+                {isFinnish ? "Sähköposti" : "Email"}
+                <small className="block text-[.75em] text-text-muted">juho.m.hiltunen@gmail.com</small>
+              </span>
+            </a>
+            <a
+              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
+              href="https://www.linkedin.com/in/hiltunenjuho/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={isFinnish ? "Avaa LinkedIn-profiili uudessa välilehdessä" : "Open LinkedIn profile in a new tab"}
+            >
+              <span className="material-symbols-outlined text-[1.3em]" aria-hidden="true">
+                link
+              </span>
+              <span>
+                LinkedIn <small className="block text-[.75em] text-text-muted">linkedin.com/in/hiltunenjuho</small>
+              </span>
+            </a>
+            <a
+              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
+              href="https://github.com/hiltunenjuho"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={isFinnish ? "Avaa GitHub-profiili uudessa välilehdessä" : "Open GitHub profile in a new tab"}
+            >
+              <span className="material-symbols-outlined text-[1.3em]" aria-hidden="true">
+                code
+              </span>
+              <span>
+                GitHub <small className="block text-[.75em] text-text-muted">github.com/hiltunenjuho</small>
+              </span>
             </a>
           </div>
         </div>
