@@ -44,7 +44,7 @@ function ProjectCard({
   const { locale } = useSitePreferences();
   const isFinnish = locale === "fi";
   return (
-    <article className="group relative isolate flex w-[min(245px,66vw)] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface text-[1rem] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] transition-[border-color,transform,box-shadow] duration-200 hover:border-primary/40 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)] sm:w-[340px] min-[801px]:hover:-translate-y-1">
+    <article className="group relative isolate flex w-[min(245px,66vw)] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface text-[1rem] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] transition-[border-color,transform,box-shadow] duration-200 hover:border-primary/40 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)] sm:w-85 min-[801px]:hover:-translate-y-1">
       <a
         className="absolute inset-0 z-1 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
         href={href}
@@ -336,6 +336,7 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
             hoveredRef.current = false;
           }}
           onWheel={beginManualInteraction}
+          onTouchMove={beginManualInteraction}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={finishPointerDrag}
