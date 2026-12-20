@@ -216,7 +216,7 @@ function ProjectCarousel({ children, isFinnish }: ProjectCarouselProps) {
       return;
     }
 
-    
+
     const w0 = getSetWidth(); if (w0 > 0 && viewport.scrollLeft < w0 * 0.5) viewport.scrollLeft = w0;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animationFrame = 0;
@@ -487,7 +487,7 @@ export function ProjectsPage() {
           }}
           href="https://shifty-demo.onrender.com/"
           preview={
-            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-16/7 sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/shifty-demo.png"
@@ -523,7 +523,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/knowdium/"
           preview={
-            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-16/7 sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/knowdium-home.png"
@@ -559,7 +559,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/nearest-pharmacy-web/"
           preview={
-            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)] after:absolute after:inset-0 after:z-1 after:bg-white/78 after:content-[''] after:[clip-path:polygon(51.8%_0,52.2%_0,36.2%_100%,35.8%_100%)] after:filter-[drop-shadow(0_0_6px_rgba(0,0,0,.7))]" aria-hidden="true">
+            <div className="relative isolate flex aspect-16/7 sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)] after:absolute after:inset-0 after:z-1 after:bg-white/78 after:content-[''] after:[clip-path:polygon(51.8%_0,52.2%_0,36.2%_100%,35.8%_100%)] after:filter-[drop-shadow(0_0_6px_rgba(0,0,0,.7))]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 [clip-path:inset(0)] min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/pharmacy-finder-dark.png"
@@ -608,7 +608,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/monitor-cc-tool/"
           preview={
-            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-16/7 sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/monitor-cc-tool.png"
@@ -644,7 +644,7 @@ export function ProjectsPage() {
           }}
           href="https://hiltunenjuho.github.io/"
           preview={
-            <div className="relative isolate flex aspect-[16/7] sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
+            <div className="relative isolate flex aspect-16/7 sm:aspect-video items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,rgba(176,38,255,.36),transparent_55%),linear-gradient(135deg,#1f1f1f,#101010)]" aria-hidden="true">
               <img
                 className="absolute inset-0 z-[-1] size-full object-cover object-top transition-transform duration-250 min-[801px]:group-hover:scale-[1.02]"
                 src="/assets/images/portfolio-preview.png"

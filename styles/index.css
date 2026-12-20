@@ -129,6 +129,7 @@ html {
 }
 
 body {
+    margin: 0;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -198,7 +199,10 @@ body {
     }
 }
 
-body,
+body {
+    min-height: 100vh;
+}
+
 main.production {
     position: relative;
     flex: 1 0 auto;
@@ -720,3 +724,4 @@ main.production.about-view #pageStage .pageContent {
         transition: none;
     }
 }
+#root { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 100vh; }

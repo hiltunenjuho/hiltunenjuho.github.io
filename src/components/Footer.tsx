@@ -10,7 +10,7 @@ export function Footer({ onOpenAnalyticsInfo }: FooterProps) {
   return (
     <footer
       id="siteFooter"
-      className="relative z-3 mt-16 box-border border-t border-white/10 bg-[#141414]/95 px-6 py-10 font-clarity text-[clamp(.7rem,.75rem,.8rem)] text-text-muted backdrop-blur-md before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary/50 before:to-transparent before:content-['']"
+      className="relative z-3 mt-auto box-border border-t border-white/10 bg-[#141414]/95 px-6 py-10 font-clarity text-[clamp(.7rem,.75rem,.8rem)] text-text-muted backdrop-blur-md before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary/50 before:to-transparent before:content-['']"
     >
       <div
         id="footerMain"
