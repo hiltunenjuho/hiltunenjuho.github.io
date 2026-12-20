@@ -28,7 +28,7 @@ export function ContactPage() {
       <h1 className="sectionTitle" id="contactPageTitle" tabIndex={-1}>
         {isFinnish ? "Ota yhteyttä" : "Get in touch"}
       </h1>
-      <section className="mt-8 grid w-[min(1100px,calc(100vw-2rem))] grid-cols-1 gap-8 lg:grid-cols-12">
+      <section className="mt-12 mb-12 grid w-[min(1100px,calc(100vw-2rem))] grid-cols-1 gap-10 md:mt-16 md:mb-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="m-0 mb-5 font-display text-[clamp(1.85rem,3.4vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-.03em] text-text-primary text-balance">
             {isFinnish ? "Onko mielessäsi " : "Have an idea or project? "}
@@ -44,7 +44,7 @@ export function ContactPage() {
             aria-label={isFinnish ? "Ota yhteyttä suoraan" : "Contact me directly"}
           >
             <a
-              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
+              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-surface p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,box-shadow] duration-180 hover:border-primary/40 hover:bg-white/5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)]"
               href="mailto:juho.m.hiltunen@gmail.com"
             >
               <span className="material-symbols-outlined text-[1.3em]" aria-hidden="true">
@@ -56,7 +56,7 @@ export function ContactPage() {
               </span>
             </a>
             <a
-              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
+              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-surface p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,box-shadow] duration-180 hover:border-primary/40 hover:bg-white/5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)]"
               href="https://www.linkedin.com/in/hiltunenjuho/"
               target="_blank"
               rel="noopener noreferrer"
@@ -70,7 +70,7 @@ export function ContactPage() {
               </span>
             </a>
             <a
-              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color] duration-180 hover:border-primary/40 hover:bg-white/5"
+              className="inline-flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-surface p-4 text-[.9em] leading-[1.3] text-primary no-underline shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,box-shadow] duration-180 hover:border-primary/40 hover:bg-white/5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)]"
               href="https://github.com/hiltunenjuho"
               target="_blank"
               rel="noopener noreferrer"
@@ -86,7 +86,7 @@ export function ContactPage() {
           </div>
         </div>
         <form
-          className="grid gap-3 rounded-2xl border border-white/10 bg-[#16181d] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] sm:p-8 lg:col-span-7"
+          className="grid gap-3 rounded-2xl border border-white/10 bg-surface p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_28px_70px_-30px_rgba(255,215,0,0.14)] sm:p-8 lg:col-span-7"
           id="contactForm"
           aria-describedby="contactFormNote"
           onSubmit={(event) => prepareEmail(event, isFinnish)}
@@ -95,7 +95,7 @@ export function ContactPage() {
             {isFinnish ? "Nimi" : "Name"}
           </label>
           <input
-            className="box-border w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[.9em] text-text-primary shadow-[inset_0_1px_3px_rgba(0,0,0,.25)] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="box-border w-full rounded-xl border border-white/10 bg-[#121212] px-4 py-3 text-[.9em] text-text-primary shadow-[inset_0_1px_3px_rgba(0,0,0,.25)] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             id="contactName"
             name="name"
             type="text"
@@ -106,7 +106,7 @@ export function ContactPage() {
             {isFinnish ? "Sähköposti" : "Email"}
           </label>
           <input
-            className="box-border w-full rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[.9em] text-text-primary shadow-[inset_0_1px_3px_rgba(0,0,0,.25)] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="box-border w-full rounded-xl border border-white/10 bg-[#121212] px-4 py-3 text-[.9em] text-text-primary shadow-[inset_0_1px_3px_rgba(0,0,0,.25)] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             id="contactEmail"
             name="email"
             type="email"
@@ -117,7 +117,7 @@ export function ContactPage() {
             {isFinnish ? "Viesti" : "Message"}
           </label>
           <textarea
-            className="box-border min-h-40 w-full resize-y rounded-xl border border-white/10 bg-[#0f1115] px-4 py-3 text-[.9em] text-text-primary shadow-[inset_0_1px_3px_rgba(0,0,0,.25)] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="box-border min-h-40 w-full resize-y rounded-xl border border-white/10 bg-[#121212] px-4 py-3 text-[.9em] text-text-primary shadow-[inset_0_1px_3px_rgba(0,0,0,.25)] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             id="contactMessage"
             name="message"
             rows={5}

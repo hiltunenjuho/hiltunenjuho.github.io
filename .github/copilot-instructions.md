@@ -7,11 +7,12 @@
 
 ## Visual Direction (Modern Dark Startup Aesthetic)
 - **Aesthetic:** Linear / Vercel / Raycast inspired dark-mode startup portfolio — high contrast, generous whitespace, oversized tight-tracked display headings, bento grids, and glassmorphic surfaces with subtle top-edge specular borders (`shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]`).
+- **Header:** `src/components/Header.tsx` is explicitly upgraded to a startup-style sticky header with a constant `rounded-[24px]` shell, preserved scroll morphing and symmetrical AppSwitcher spacing, luminous dark-charcoal glass when scrolled, crisp pill tabs with always-visible labels and gold active indicators, and a refined specular EN/FI pill toggle. Preserve this design unless explicitly requested.
 - **Color Palette:**
   - Primary Gold: `#FFD700` (`text-primary`, `bg-primary`, `border-primary`)
   - Secondary Accent Violet: `#B026FF` (`text-(--accent)`)
   - Canvas Background: `#1F1F1F` (`bg-background`)
-  - Elevated Card Surfaces: `#191c20` (`bg-surface`) and `#20242a` (`bg-surface-raised`)
+  - Elevated Card Surfaces: `#171717` (`bg-surface`) and `#222222` (`bg-surface-raised`)
   - Text: `#f3f4f6` (`text-text-primary`) and `#b2b8c2` (`text-text-muted`)
 - **Typography:**
   - Oversized Display Headings: `"Plus Jakarta Sans", "DM Sans", sans-serif`, `font-extrabold`, `tracking-[-0.035em]`, `leading-[1.08]`.

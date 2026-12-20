@@ -38,8 +38,7 @@ function getInitialPage(): PageId {
 }
 
 function getInitialLocale(): Locale {
-  const languages = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
-  return languages.some((language) => /^fi(?:-|$)/i.test(language)) ? "fi" : "en";
+  return /^fi(?:-|$)/i.test(navigator.language ?? "") ? "fi" : "en";
 }
 
 export default function App() {
@@ -74,6 +73,7 @@ export default function App() {
       window.clearTimeout(removeTimer);
     };
   }, [showSplash]);
+
 
   useLayoutEffect(() => {
     const isFinnish = locale === "fi";

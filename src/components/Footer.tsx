@@ -10,11 +10,11 @@ export function Footer({ onOpenAnalyticsInfo }: FooterProps) {
   return (
     <footer
       id="siteFooter"
-      className="relative z-3 mt-16 box-border border-t border-white/10 bg-[#141619]/95 px-6 py-10 font-clarity text-[clamp(.7rem,.75rem,.8rem)] text-text-muted backdrop-blur-md before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary/50 before:to-transparent before:content-['']"
+      className="relative z-3 mt-16 box-border border-t border-white/10 bg-[#141414]/95 px-6 py-10 font-clarity text-[clamp(.7rem,.75rem,.8rem)] text-text-muted backdrop-blur-md before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-primary/50 before:to-transparent before:content-['']"
     >
       <div
         id="footerMain"
-        className="mx-auto grid w-full max-w-[1100px] grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] md:gap-12"
+        className="mx-auto grid w-full max-w-275 grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] md:gap-12"
       >
         <div className="flex flex-col gap-4" id="footerRight">
           <p className="m-0 font-code text-[.68rem] font-semibold tracking-[.14em] text-text-primary">
@@ -56,7 +56,7 @@ export function Footer({ onOpenAnalyticsInfo }: FooterProps) {
         </div>
         <div className="flex flex-col gap-3" id="footerLeft">
           <p className="m-0 font-code text-[.68rem] font-semibold tracking-[.14em] text-text-primary">
-            {isFinnish ? "©" : "©"} {new Date().getFullYear()} Juho M. Hiltunen.
+            {"©"} {new Date().getFullYear()} | Juho Hiltunen
           </p>
           <a
             className="self-start text-text-muted no-underline transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"

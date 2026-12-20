@@ -103,7 +103,7 @@ export function Hero({ onNavigate, exitMinHeight, onLayoutTransitionEnd }: HeroP
           tabIndex={-1}
         >
           <span
-            className="m-0 flex items-baseline px-[calc(var(--heroFontSize)*0.14)] py-1.5 pl-[calc(2%+var(--heroFontSize)*0.14)] font-['Roboto_Condensed',sans-serif] text-[calc(var(--heroFontSize)*0.86)] font-semibold tracking-[-0.03em] leading-[.78] text-[#c4c8cf]"
+            className="m-0 flex items-baseline px-[calc(var(--heroFontSize)*0.14)] py-1.5 pl-[calc(2%+var(--heroFontSize)*0.14)] font-['Roboto_Condensed',sans-serif] text-[calc(var(--heroFontSize)*0.86)] font-semibold tracking-[-0.03em] leading-[.78] text-[#DDD]"
             id="firstName"
           >
             <span className="inline-block origin-bottom animate-[firstNameAnimation_0.95s_1.0s_linear_both]">

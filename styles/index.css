@@ -5,8 +5,8 @@
     --color-primary: #FFD700;
     --color-accent: #B026FF;
     --color-background: #1F1F1F;
-    --color-surface: #191c20;
-    --color-surface-raised: #20242a;
+    --color-surface: #171717;
+    --color-surface-raised: #222222;
     --color-text-primary: #f3f4f6;
     --color-text-muted: #b2b8c2;
     --font-code: "IBM Plex Mono", monospace;
@@ -63,8 +63,8 @@
     --accent: #B026FF;
     --toggle-active-text: #211c0d;
     --background: #1F1F1F;
-    --surface: #191c20;
-    --surface-raised: #20242a;
+    --surface: #171717;
+    --surface-raised: #222222;
     --text-primary: #f3f4f6;
     --text-muted: #b2b8c2;
     --border-subtle: rgba(255, 255, 255, .1);
@@ -98,21 +98,65 @@
 
 /*#region DOCUMENT*/
 
+::selection {
+    background-color: #FFD700;
+    color: #211C0D;
+}
+
 html {
     overflow-x: hidden;
     background-color: var(--background);
+    scrollbar-width: thin;
+    scrollbar-color: #FFD700 #141414;
+
+    &::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #141414;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border: 2px solid #141414;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #ffe45c, #FFD700);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #ffe875;
+    }
 }
 
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    isolation: isolate;
     color: var(--text-primary);
     background-color: var(--background);
-    background-image: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px);
-    background-size: 24px 24px;
     font-family: var(--font-clarity);
-    animation: pageFadeIn .35s ease-out;
+    animation: pageFadeIn .35s .3s ease-out;
+
+    &::after {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 85vh;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse 75% 48% at 50% 0%, rgba(255, 215, 0, .09), transparent 72%);
+        content: "";
+    }
+
+    &::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px);
+        background-size: 24px 24px;
+        content: "";
+    }
 
     @media (prefers-reduced-motion: reduce) {
         animation: none;
@@ -155,10 +199,6 @@ body {
 }
 
 body,
-main.production {
-    margin: 0;
-}
-
 main.production {
     position: relative;
     flex: 1 0 auto;
@@ -258,6 +298,13 @@ main.production.about-view #heroElement {
     }
 }
 
+main.production:not(.home-view) #heroElement {
+    width: 100%;
+    margin-top: clamp(5rem, 12vh, 9rem);
+    padding-top: clamp(4rem, 10vh, 7rem);
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
 @keyframes scrollCueReveal {
     to {
         opacity: .8;
@@ -316,7 +363,11 @@ main.production.about-view #heroElement {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-block: 2em;
+            padding-block: 2.5rem;
+
+            @media (min-width: 768px) {
+                padding-block: 4rem;
+            }
 
             color: var(--text-primary);
             font-family: var(--font-clarity);
@@ -375,8 +426,7 @@ main.production.about-view #heroElement {
 
     @media (max-width: 800px) {
         #pageTrack .pageContent {
-            padding-top: 0;
-            padding-bottom: 1em;
+            padding-block: 2.5rem;
         }
     }
 
@@ -388,7 +438,11 @@ main.production.about-view #heroElement {
 /*#endregion STAGE*/
 
 main.production.about-view #pageStage .pageContent {
-    padding-bottom: 0;
+    padding-bottom: 2.5rem;
+
+    @media (min-width: 768px) {
+        padding-bottom: 4rem;
+    }
 }
 
 [data-tech-tooltip]::before {
