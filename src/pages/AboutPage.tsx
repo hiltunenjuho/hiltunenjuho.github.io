@@ -1,4 +1,3 @@
-import { CardCarousel } from "../components/CardCarousel";
 import { TechBadge } from "../components/TechBadge";
 import type { Technology } from "../components/TechBadge";
 import { useSitePreferences } from "../sitePreferences";
@@ -175,7 +174,7 @@ export function AboutPage() {
         {isFinnish ? "Profiili" : "Profile"}
       </h1>
       <section
-        className="mt-8 box-border flex w-[min(100%,48rem)] max-w-full items-center gap-[clamp(1.25rem,3vw,2rem)] rounded-[18px] border border-(--border-subtle) bg-surface p-5 max-[520px]:w-(--contentWidth) max-[520px]:max-w-full max-[520px]:flex-col max-[520px]:text-center"
+        className="mt-8 box-border flex w-[min(1100px,calc(100vw-2rem))] max-w-full items-center gap-[clamp(1.25rem,3vw,2rem)] rounded-2xl border border-white/10 bg-[#16181d] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] max-[520px]:flex-col max-[520px]:text-center sm:p-8"
         aria-label={isFinnish ? "Esittely" : "Introduction"}
       >
         <div className="relative box-border h-[clamp(9rem,22vw,12rem)] w-[clamp(9rem,22vw,12rem)] shrink-0 basis-[clamp(9rem,22vw,12rem)] overflow-hidden rounded-full border-2 border-primary/55 shadow-[0_0_24px_rgba(255,215,0,.12)] max-[520px]:h-36 max-[520px]:w-36 max-[520px]:basis-36">
@@ -230,14 +229,22 @@ export function AboutPage() {
           </blockquote>
         </div>
       </section>
-      <CardCarousel
-        id="aboutCarousel"
-        label={isFinnish ? "Minusta kertovat kortit" : "About me cards"}
-        cards={aboutCards}
-      />
-      <section className="sectionContainer mt-8 py-[1.2em] text-[clamp(.9rem,1.3vw,1.05rem)]" aria-labelledby="techStackTitle">
-        <h2 className="mb-[.45rem] text-[1.5em] leading-[1.2] text-text-primary" id="techStackTitle">Tech Stack</h2>
-        <p className="mb-4 mt-0 text-[.95em] leading-normal text-text-muted">
+      <section
+        className="mt-5 grid w-[min(1100px,calc(100vw-2rem))] grid-cols-1 gap-5 md:grid-cols-12"
+        aria-label={isFinnish ? "Minusta kertovat kortit" : "About me cards"}
+      >
+        {aboutCards.map((card, index) => (
+          <article
+            className={`relative isolate overflow-hidden rounded-2xl border border-white/10 bg-[#16181d] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] before:pointer-events-none before:absolute before:-right-20 before:-top-20 before:size-48 before:-z-1 before:rounded-full before:bg-primary/5 before:blur-3xl sm:p-8 ${["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"][index]} [&>h2]:m-0 [&>h2]:mb-5 [&>h2]:font-display [&>h2]:text-[clamp(1.45rem,2.6vw,2rem)] [&>h2]:leading-[1.1] [&>h2]:font-extrabold [&>h2]:tracking-[-.03em] [&>p]:leading-[1.7] [&>p:not(:first-child)]:text-text-muted`}
+            key={index}
+          >
+            {card}
+          </article>
+        ))}
+      </section>
+      <section className="mt-8 w-[min(1100px,calc(100vw-2rem))] py-[1.2em] text-[clamp(.9rem,1.3vw,1.05rem)]" aria-labelledby="techStackTitle">
+        <h2 className="mb-[.45rem] font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.1] font-extrabold tracking-[-.03em] text-text-primary" id="techStackTitle">Tech Stack</h2>
+        <p className="mb-4 mt-0 max-w-2xl text-[.95em] leading-normal text-text-muted">
           {isFinnish
             ? "Käytännön työkaluni web-kehitykseen, integraatioihin, automaatioon ja AI-ratkaisuihin."
             : "My hands-on toolkit for web development, integrations, automation, and applied AI."}
@@ -245,9 +252,9 @@ export function AboutPage() {
         <h3 className="mb-4 mt-0 text-[1em] font-semibold text-text-primary">
           {isFinnish ? "Nykyinen stack" : "Current stack"}
         </h3>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-x-6 gap-y-[1.2rem]">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
           {(Object.keys(techStackCategoryLabels) as TechStackCategory[]).map((category) => (
-            <section className="[&>h4]:mb-[.55rem] [&>h4]:mt-0 [&>h4]:text-[.72rem] [&>h4]:font-semibold [&>h4]:tracking-[.08em] [&>h4]:text-text-muted [&>h4]:uppercase [&>h4]:font-code [&>h4]:font-[650]" key={category}>
+            <section className="rounded-2xl border border-white/10 bg-[#16181d] p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] [&>h4]:mb-4 [&>h4]:mt-0 [&>h4]:font-code [&>h4]:text-[.72rem] [&>h4]:font-semibold [&>h4]:tracking-[.08em] [&>h4]:text-text-muted [&>h4]:uppercase" key={category}>
               <h4>{isFinnish ? techStackCategoryLabels[category].fi : techStackCategoryLabels[category].en}</h4>
               <ul
                 className="m-0 flex list-none flex-wrap gap-2 p-0"
@@ -268,7 +275,7 @@ export function AboutPage() {
         </div>
       </section>
       <a
-        className="my-[3em] inline-flex min-h-[2.75em] items-center justify-center gap-[.55em] rounded-full border border-(--primary) bg-(--primary) px-[1.15em] py-[.35em] font-bold text-[#211c0d] no-underline transition-shadow duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--primary) motion-reduce:transition-none [@media(min-width:801px)_and_(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_0_18px_rgba(255,215,0,.35)]"
+        className="my-12 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 py-3 font-bold text-[#211c0d] no-underline shadow-[0_10px_30px_-16px_rgba(255,215,0,.8)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-[#ffe34d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none min-[801px]:hover:-translate-y-0.5"
         href="/assets/cv-juho-hiltunen.pdf"
         download="Juho-Hiltunen-CV.pdf"
       >

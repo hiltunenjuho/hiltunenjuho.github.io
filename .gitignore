@@ -7,3 +7,4 @@ dist/
 !.github/workflows/deploy.yml
 CV - Juho Hiltunen.pdf
 codebase_dump.md
+!.github/copilot-instructions.md

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { CardCarousel } from "../components/CardCarousel";
 import { TechBadge } from "../components/TechBadge";
 import type { Technology } from "../components/TechBadge";
 import { useSitePreferences } from "../sitePreferences";
@@ -42,7 +41,7 @@ function ProjectCard({
   const { locale } = useSitePreferences();
   const isFinnish = locale === "fi";
   return (
-    <article className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-(--border-subtle) bg-surface text-[1rem] shadow-[0_16px_36px_rgba(0,0,0,.24)] transition-[border-color,transform,box-shadow] duration-200 min-[801px]:hover:-translate-y-0.5 min-[801px]:hover:border-[rgba(255,215,0,.28)] min-[801px]:hover:shadow-[0_20px_42px_rgba(0,0,0,.32)]">
+    <article className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#16181d] text-[1rem] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_-36px_rgba(0,0,0,.85)] transition-[border-color,transform,box-shadow] duration-200 hover:border-primary/35 min-[801px]:hover:-translate-y-0.5">
       <a
         className="absolute inset-0 z-1 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
         href={href}
@@ -50,9 +49,14 @@ function ProjectCard({
         rel="noopener noreferrer"
         aria-label={isFinnish ? `Avaa ${title}` : `Open ${title}`}
       />
+      <div className="flex h-7 items-center gap-1.5 border-b border-white/8 bg-[#111317] px-3" aria-hidden="true">
+        <span className="size-2 rounded-full bg-white/15" />
+        <span className="size-2 rounded-full bg-white/15" />
+        <span className="size-2 rounded-full bg-white/15" />
+      </div>
       {preview}
-      <div className="flex flex-1 flex-col px-[1.15rem] pt-[1.1rem] pb-5">
-        <h2 className="m-0 mb-[.45rem] text-[1.15rem] leading-[1.2] text-text-primary font-serif text-balance">
+      <div className="flex flex-1 flex-col px-[1.15rem] pb-5 pt-[1.1rem]">
+        <h2 className="m-0 mb-[.45rem] font-display text-xl font-extrabold leading-[1.2] tracking-[-.025em] text-text-primary text-balance">
           {title}
         </h2>
         <p className="m-0 text-[.68rem] tracking-[.12em] text-primary font-code">{eyebrow}</p>
@@ -87,9 +91,9 @@ function ProjectCard({
             ))}
         </div>
         <div className="relative z-2 mt-auto flex flex-wrap gap-[.6rem]">
-          {links.map(({ label, href, icon }) => (
+          {links.map(({ label, href, icon }, index) => (
             <a
-              className="inline-flex items-center gap-[.35rem] rounded-lg border border-[rgba(255,215,0,.28)] bg-[rgba(255,215,0,.055)] px-[.65rem] py-2 text-[.78rem] leading-[1.2] text-primary no-underline transition-[background-color,border-color,transform] duration-180 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary min-[801px]:hover:-translate-y-px min-[801px]:hover:border-[rgba(255,215,0,.55)] min-[801px]:hover:bg-[rgba(255,215,0,.11)]"
+              className={`inline-flex items-center gap-[.35rem] rounded-lg border px-3 py-2 text-[.78rem] leading-[1.2] font-bold no-underline transition-[background-color,border-color,color,transform] duration-180 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary min-[801px]:hover:-translate-y-px ${index === 0 ? "border-primary bg-primary text-[#211C0D] hover:bg-[#ffe34d]" : "border-white/12 bg-white/5 text-text-primary hover:border-primary/40 hover:text-primary"}`}
               href={href}
               key={label}
               target="_blank"
@@ -182,13 +186,16 @@ export function ProjectsPage() {
       <h1 className="sectionTitle" id="projectsPageTitle" tabIndex={-1}>
         {isFinnish ? "Projektit" : "Projects"}
       </h1>
-      <CardCarousel
-        id="projectsCarousel"
-        label={isFinnish ? "Projektien esittelykortit" : "Project intro cards"}
-        cards={projectSlides}
-      />
+      <section className="mt-8 grid w-[min(1100px,calc(100vw-2rem))] gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(18rem,1fr)] lg:items-end" aria-label={isFinnish ? "Projektien esittely" : "Projects introduction"}>
+        <div className="[&>h2]:m-0 [&>h2]:mb-5 [&>h2]:font-display [&>h2]:text-[clamp(2.6rem,6.5vw,5.4rem)] [&>h2]:leading-[.98] [&>h2]:font-extrabold [&>h2]:tracking-[-.04em] [&>p]:max-w-3xl [&>p]:text-[clamp(1rem,1.6vw,1.2rem)] [&>p]:leading-[1.7] [&>p:not(:first-child)]:text-text-muted">
+          {projectSlides[0]}
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-[#16181d] p-5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] [&>h2]:m-0 [&>h2]:mb-5 [&>h2]:rounded-full [&>h2]:border [&>h2]:border-primary/25 [&>h2]:bg-primary/10 [&>h2]:px-4 [&>h2]:py-2 [&>h2]:text-center [&>h2]:font-display [&>h2]:text-sm [&>h2]:font-bold [&>h2]:tracking-normal [&>p:not(:first-child)]:text-sm [&>p:not(:first-child)]:leading-[1.7] [&>p:not(:first-child)]:text-text-muted">
+          {projectSlides[1]}
+        </div>
+      </section>
       <section
-        className="mt-8 grid w-[calc(100vw-2rem)] grid-cols-1 gap-4 min-[801px]:mt-12 min-[801px]:w-[min(1100px,calc(100vw-3rem))] min-[801px]:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] min-[801px]:gap-5"
+        className="mt-10 grid w-[min(1100px,calc(100vw-2rem))] grid-cols-1 gap-5 min-[801px]:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]"
         aria-label={isFinnish ? "Projektit ja demot" : "Projects and demos"}
       >
         <ProjectCard
